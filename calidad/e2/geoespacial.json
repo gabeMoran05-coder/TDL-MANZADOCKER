@@ -1,27 +1,27 @@
 {
   "estado": "ok",
-  "archivo_bronce": "data/bronce/denue/sanitizado-3d9c2e884a78.json",
+  "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
   "agregado": {
-    "celdas_publicadas": 28,
+    "celdas_publicadas": 29,
     "celdas_rechazadas": 0,
-    "establecimientos_en_celdas": 608,
-    "celdas_suprimidas": 18,
-    "establecimientos_suprimidos": 24,
-    "total_establecimientos": 632,
+    "establecimientos_en_celdas": 612,
+    "celdas_suprimidas": 17,
+    "establecimientos_suprimidos": 23,
+    "total_establecimientos": 635,
     "k_minimo": 3,
     "paso_grados": 0.01,
     "por_zona_estudio": {
       "fuera del área de estudio": 3,
       "noreste": 382,
-      "noroeste": 146,
+      "noroeste": 151,
       "sureste": 15,
-      "suroeste": 62
+      "suroeste": 61
     }
   },
-  "sha256_bronce": "3d9c2e884a78484fc73fdf89bc81645ecc6877a28d50cb725fefe81fdf2e7691",
-  "fecha_captura_utc": "2026-11-19T19:32:06Z",
-  "entrada": 28,
-  "aceptados": 28,
+  "sha256_bronce": "029e71ce99079beec99dd8aba721d85837707b88f72ad0c2f89bac4679878fbd",
+  "fecha_captura_utc": "2026-11-28T21:35:03Z",
+  "entrada": 29,
+  "aceptados": 29,
   "rechazados": 0,
   "crs": "EPSG:4326",
   "union": "geopandas.sjoin, intersects, celdas de estudio"

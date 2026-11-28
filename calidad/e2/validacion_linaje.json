@@ -1,8 +1,8 @@
 {
   "estado": "ok",
   "archivos_oro": 8,
-  "registros_oro": 574,
-  "registros_con_linaje": 574,
+  "registros_oro": 576,
+  "registros_con_linaje": 576,
   "cobertura_pct": 100,
-  "registros_bronce_referenciados": 2138
+  "registros_bronce_referenciados": 2141
 }

@@ -51,3 +51,6 @@ inicio_utc,fin_utc,duracion_s,fuente,estado,registros,archivos_nuevos,disparador
 2026-11-27T22:30:28Z,2026-11-27T22:30:35Z,7.3,asipona,ok,648,0,schedule,
 2026-11-27T22:30:35Z,2026-11-27T22:30:38Z,2.8,banxico,ok,1,1,schedule,
 2026-11-27T22:30:38Z,2026-11-27T22:30:43Z,4.7,denue,falla,,,schedule,ValueError: DENUE no devolvió celdas publicables
+2026-11-28T21:34:54Z,2026-11-28T21:35:01Z,6.4,asipona,ok,648,0,schedule,
+2026-11-28T21:35:01Z,2026-11-28T21:35:03Z,2.2,banxico,ok,0,1,schedule,
+2026-11-28T21:35:03Z,2026-11-28T21:35:11Z,8.0,denue,ok,29,1,schedule,

@@ -80,7 +80,9 @@ Las capturas programadas del 26 y 27/11 fallaron en DENUE: INEGI cambió los enc
 - **Antes de la corrección:** con la descarga real del 27/11, el agregado tenía 0 celdas y la captura terminaba en error.
 - **Después:** con la misma descarga, 29 celdas y 635 establecimientos.
 
-La prueba se hizo en memoria, sin guardar en Bronce. Es un solo caso real y no mide una tasa de fallos.
+La prueba se hizo en memoria, sin guardar en Bronce.
+
+**En operación:** la corrección se unió a `main` el 28/11 (PR #7). La captura programada de ese día (21:35 UTC) terminó bien en ASIPONA, Banxico y DENUE, con 29 celdas ([bitácora](../../calidad/bitacora_captura.csv)). Las ejecuciones con fallo de DENUE fueron 2 de 2 antes de la corrección (26 y 27/11) y 0 de 1 después. Son pocas ejecuciones para hablar de una tasa; se seguirá midiendo con la bitácora diaria.
 
 ## Corrección medida de la captura: respuestas simuladas
 
@@ -118,7 +120,7 @@ Las mediciones dependen del equipo y del CSV Bronce; el JSON registra su SHA-256
 
 ## Dataset y ficha
 
-El agregado [DENUE por celda](../../data/oro/denue_celdas.csv) y su [datasheet](datasheet.md) ya están publicados en la etiqueta `e3`. Conservan los términos de libre uso y atribución del INEGI; no se asigna esa licencia a ASIPONA ni a Banxico. La ficha declara metodología, composición, supresión, limitaciones, fecha y hashes.
+El agregado [DENUE por celda](../../data/oro/denue_celdas.csv) y su [datasheet](datasheet.md) se publican en `main` con la edición de INEGI capturada el 28/11 (29 celdas, 612 establecimientos y 23 suprimidos). La versión del 19/11 se conserva en las etiquetas `e3` y `e3-revision-2`. Conservan los términos de libre uso y atribución del INEGI; no se asigna esa licencia a ASIPONA ni a Banxico. La ficha declara metodología, composición, supresión, limitaciones, fecha y hashes.
 
 ## Estado del paquete
 

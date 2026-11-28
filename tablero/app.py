@@ -76,7 +76,7 @@ def mostrar_negocio() -> None:
 
 
 def mostrar_pca() -> None:
-    """Muestra solo el an?lisis que corresponde exactamente a la entrada versionada."""
+    """Muestra solo el análisis que corresponde exactamente a la entrada versionada."""
     resumen = RAIZ / "calidad/e3/pca.json"
     puntos = RAIZ / "calidad/e3/pca_puntos.csv"
     fuente = RAIZ / "data/plata/asipona_mensual.csv"
@@ -85,26 +85,96 @@ def mostrar_pca() -> None:
     try:
         metadatos = json.loads(resumen.read_text(encoding="utf-8"))
         if hashlib.sha256(fuente.read_bytes()).hexdigest() != metadatos["sha256_entrada"]:
-            st.info("El an?lisis multivariado requiere actualizaci?n tras un cambio de datos.")
+            st.info("El análisis multivariado requiere actualización tras un cambio de datos.")
             return
         datos = pd.read_csv(puntos)
         varianza = metadatos["varianza_explicada"]
         st.subheader("Perfiles mensuales del puerto")
         st.caption("PCA descriptivo de cinco variables observadas; cada punto es un mes, no una terminal. "
                    "No demuestra causas ni diferencias entre empresas.")
-        st.write(f"PC1 resume actividad conjunta; PC2 contrasta exportaci?n con importaci?n y toneladas. "
-                 f"Ambos explican {100 * sum(varianza[:2]):.1f} % de la variaci?n estandarizada "
+        st.write(f"PC1 resume actividad conjunta; PC2 contrasta exportación con importación y toneladas. "
+                 f"Ambos explican {100 * sum(varianza[:2]):.1f} % de la variación estandarizada "
                  f"en {metadatos['n']} meses ({metadatos['inicio']} a {metadatos['fin']}).")
         grafica = alt.Chart(datos).mark_circle(size=65).encode(
             x=alt.X("PC1:Q", title="PC1: actividad conjunta"),
-            y=alt.Y("PC2:Q", title="PC2: contraste de tr?ficos"),
+            y=alt.Y("PC2:Q", title="PC2: contraste de tráficos"),
             tooltip=["fecha:N", "PC1:Q", "PC2:Q"],
         ).interactive()
         st.altair_chart(grafica, use_container_width=True)
         st.caption("Meses consecutivos no son observaciones independientes. "
-                   "El an?lisis por terminal y la MANOVA est?n pendientes de datos adecuados.")
+                   "La comparación entre terminales está en la sección siguiente.")
     except (OSError, ValueError, KeyError):
-        st.info("No se pudo cargar el an?lisis multivariado.")
+        st.info("No se pudo cargar el análisis multivariado.")
+
+
+TRAFICOS_TERMINAL = {"teu_importacion": "Importación", "teu_exportacion": "Exportación",
+                     "teu_transbordo": "Transbordo"}
+# Importación resalta (es el tráfico del cliente); los otros dos en grises con contraste >= 3:1
+COLORES_TRAFICO = {"Importación": "#2a78d6", "Exportación": "#8f8d85", "Transbordo": "#4f4d48"}
+
+
+def perfil_terminales(datos: pd.DataFrame) -> pd.DataFrame:
+    """Participación de cada tráfico en el total de cada terminal, sumando todos los años."""
+    suma = datos.groupby("terminal")[list(TRAFICOS_TERMINAL)].sum()
+    pct = suma.div(suma.sum(axis=1), axis=0).mul(100).reset_index()
+    largo = pct.melt(id_vars="terminal", var_name="trafico", value_name="pct")
+    largo["trafico"] = largo["trafico"].map(TRAFICOS_TERMINAL)
+    largo["orden"] = largo["trafico"].map({v: i for i, v in enumerate(TRAFICOS_TERMINAL.values())})
+    return largo
+
+
+def mostrar_manova() -> None:
+    """Perfil de tráfico por terminal; solo si la tabla coincide con la usada en la MANOVA."""
+    resumen = RAIZ / "calidad/e3/manova.json"
+    fuente = RAIZ / "data/plata/terminal_trafico_anual.csv"
+    if not (resumen.is_file() and fuente.is_file()):
+        return
+    try:
+        m = json.loads(resumen.read_text(encoding="utf-8"))
+        if hashlib.sha256(fuente.read_bytes()).hexdigest() != m["entrada"]["sha256"]:
+            st.info("La comparación entre terminales requiere actualización tras un cambio de datos.")
+            return
+        perfil = perfil_terminales(pd.read_csv(fuente))
+        anios = m["entrada"]["anios"]
+        pillai = m["manova_terminal"]["Pillai's trace"]
+        wilks = m["manova_terminal"]["Wilks' lambda"]
+        st.subheader("¿Todas las terminales mueven lo mismo?")
+        st.write(
+            "No. Cada terminal tiene su propio perfil de tráfico: **SSA** concentra el transbordo "
+            "(contenedores que solo cambian de buque y no salen por carretera) y **OCUPA** es la más "
+            "exportadora. Para retirar importaciones, el volumen está sobre todo en CONTECON y SSA."
+        )
+        orden_terminal = (perfil[perfil.trafico == "Importación"]
+                          .sort_values("pct", ascending=False).terminal.tolist())
+        grafica = alt.Chart(perfil).mark_bar(size=26).encode(
+            y=alt.Y("terminal:N", title=None, sort=orden_terminal,
+                    axis=alt.Axis(labelColor="#4a4945", labelFontSize=13, ticks=False, domain=False,
+                                  labelOverlap=False)),
+            x=alt.X("pct:Q", stack="normalize", title=None,
+                    axis=alt.Axis(format="%", gridColor="#e1e0d9", labelColor="#898781", tickCount=5)),
+            color=alt.Color("trafico:N", title=None,
+                            scale=alt.Scale(domain=list(TRAFICOS_TERMINAL.values()),
+                                            range=list(COLORES_TRAFICO.values())),
+                            legend=None),
+            order=alt.Order("orden:Q"),
+            tooltip=[alt.Tooltip("terminal:N", title="Terminal"),
+                     alt.Tooltip("trafico:N", title="Tráfico"),
+                     alt.Tooltip("pct:Q", title="% del TEU de la terminal", format=".1f")],
+        ).properties(height=alt.Step(40))
+        st.markdown(" &nbsp; ".join(
+            f'<span style="white-space:nowrap"><span aria-hidden="true" style="display:inline-block;'
+            f'width:.8em;height:.8em;background:{c};margin-right:.35em;vertical-align:-.05em">'
+            f'</span>{n}</span>' for n, c in COLORES_TRAFICO.items()), unsafe_allow_html=True)
+        st.altair_chart(grafica, width="stretch")
+        st.caption(
+            f"Participación de cada tráfico en el TEU de cada terminal, {anios[0]}–{anios[-1]} "
+            f"(acumulados anuales publicados por ASIPONA; {anios[-1]} hasta octubre). "
+            f"MANOVA con el año como bloque: lambda de Wilks {wilks['valor']:.4f}, traza de Pillai "
+            f"{pillai['valor']:.2f}, p < 0.001; una prueba de permutación da el mismo resultado. "
+            "Son 7 años por terminal: muestra pequeña. Describe diferencias, no sus causas."
+        )
+    except (OSError, ValueError, KeyError, IndexError):
+        st.info("No se pudo cargar la comparación entre terminales.")
 
 
 def mostrar_geografia() -> None:
@@ -327,6 +397,7 @@ def main() -> None:
 
     mostrar_geografia()
     mostrar_pca()
+    mostrar_manova()
 
     # --- La confianza -----------------------------------------------------------------------
     st.subheader("¿Por qué confiar en estas cifras?")

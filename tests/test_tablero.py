@@ -1,6 +1,7 @@
 """Prueba funcional del tablero y escenario sintético, sin enviar datos a servicios."""
 
 import json
+import re
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -77,3 +78,24 @@ def test_mapa_sigue_disponible_si_falla_el_motor(monkeypatch):
     app.run()
     assert not app.exception
     assert any("No se obtuvo recorrido" in w.value for w in app.warning)
+
+
+def test_seccion_terminales_muestra_perfil_y_resultado():
+    app = AppTest.from_file(str(RAIZ / "tablero/app.py"), default_timeout=30).run()
+    assert not app.exception
+    assert "¿Todas las terminales mueven lo mismo?" in [s.value for s in app.subheader]
+    leyendas = " ".join(c.value for c in app.caption)
+    assert "Pillai" in leyendas and "pendientes de datos" not in leyendas
+    textos = leyendas + " ".join(m.value for m in app.markdown)
+    assert not re.search(r"[a-zA-Z]\?[a-zA-Z]", textos), "acento dañado visible en el tablero"
+
+
+def test_perfil_terminales_suma_cien_por_terminal():
+    import pandas as pd
+
+    from tablero.app import perfil_terminales
+    perfil = perfil_terminales(pd.read_csv(RAIZ / "data/plata/terminal_trafico_anual.csv"))
+    assert set(perfil.terminal) == {"SSA", "CONTECON", "OCUPA", "TIMSA"}
+    assert (perfil.groupby("terminal").pct.sum().round(6) == 100).all()
+    ssa = perfil[(perfil.terminal == "SSA") & (perfil.trafico == "Transbordo")].pct.iloc[0]
+    assert round(ssa, 1) == 28.2

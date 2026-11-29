@@ -30,7 +30,13 @@ El cabotaje es 0 salvo 178 TEU de TIMSA en 2020, y se omite. El año entra como 
 | Traza de Pillai | 1.918 | 10.64 | 9; 54 | < 0.001 |
 | Permutación de terminales dentro de cada año (9,999, semilla fija) | — | — | — | 0.0001 (Pillai y Wilks) |
 
-Las terminales difieren en conjunto. La permutación no depende de la normalidad y da el mismo resultado; 0.0001 es el valor más pequeño que permiten 9,999 permutaciones.
+En 2020–2026 las cuatro terminales difieren en conjunto. La permutación no depende de la normalidad y da el mismo resultado; 0.0001 es el valor más pequeño que permiten 9,999 permutaciones. Ambos valores p suponen años independientes dentro de cada terminal, y eso no se cumple del todo (ver «Supuestos»): conviene leerlos como optimistas.
+
+**Consistencia año con año** (no depende de esa independencia; está en `consistencia_anual` del JSON):
+- SSA tiene el mayor TEU total y el mayor % de transbordo en los **7 de 7** años.
+- OCUPA tiene el mayor % de exportación y el menor % de transbordo en los **7 de 7** años.
+
+Que el mismo orden se repita cada año es la evidencia más fácil de defender: no requiere aceptar ningún valor p.
 
 Perfil promedio 2020–2026 (importación / exportación / transbordo):
 
@@ -41,17 +47,20 @@ Perfil promedio 2020–2026 (importación / exportación / transbordo):
 | TIMSA | 46.9 % | 40.0 % | 13.2 % |
 | OCUPA | 39.8 % | **57.4 %** | 2.8 % |
 
-**Lectura para el cliente:** las terminales no son intercambiables.
+**Lectura para el cliente:** en 2020–2026 las terminales tuvieron tamaños y perfiles de tráfico distintos.
 - SSA concentra el transbordo: contenedores que solo cambian de buque y no salen por carretera.
 - OCUPA es la más exportadora y casi no tiene transbordo.
-- Para un transportista que retira importaciones, la mayor importación absoluta está en CONTECON y SSA. TIMSA tiene la mayor proporción de importación, pero con menor volumen.
+- Dato descriptivo, no resultado de la MANOVA: en TEU de importación, los mayores volúmenes están en CONTECON y SSA. TIMSA tiene la mayor proporción de importación, pero con menor volumen.
+- Los perfiles cambian con el tiempo. El transbordo de CONTECON bajó de 27.9 % (2020) a 6.2 % (2026), así que el promedio de la tabla resume siete años y no describe el año actual.
 
 **Supuestos** (sobre residuos del modelo, 18 grados de libertad):
 - **Normalidad multivariada (Mardia):** asimetría p = 0.243 y curtosis p = 0.968; no hay evidencia en contra.
 - **Igualdad de covarianzas (M de Box):** χ²(18) = 22.20, p = 0.223; no hay evidencia en contra.
-- **Límites:**
-  - Con 7 observaciones por terminal, estas pruebas tienen poca potencia: no detectar un problema no prueba que no exista.
-  - Las mismas terminales se observan cada año, así que puede quedar correlación serial dentro de cada una. Por eso se presenta también la permutación.
+- **Independencia: no se cumple del todo.** Las mismas terminales se observan cada año. Aun con el año como bloque, los residuos de una terminal se parecen a los del año anterior: correlación lag 1 de 0.43 (`ln_total`), 0.26 (`expo/impo`) y 0.60 (`trans/impo`), con 24 pares.
+  - **Consecuencia:** la muestra efectiva es menor que 28, así que la F y la permutación dentro de cada año dan valores p más pequeños de lo que corresponde.
+  - **Por qué la conclusión se sostiene:** el efecto es muy grande (Wilks 0.0011; F de `ln_total` = 512) y el orden entre terminales se repite los 7 años.
+  - Permutar la serie completa de cada terminal no lo resuelve: equivale a cambiar los nombres y da siempre el mismo Pillai.
+- **Potencia:** con 7 observaciones por terminal, Mardia y Box tienen poca potencia: no detectar un problema no prueba que no exista.
 
 **¿Por qué no basta con varios ANOVA separados?** Cada ANOVA mira una respuesta y multiplica las pruebas: con tres al 5 %, la probabilidad de al menos un falso positivo sube hasta cerca de 14 %. La MANOVA prueba el vector completo de medias con un solo nivel de error y aprovecha que las respuestas están correlacionadas: dos respuestas que separan poco cada una pueden separar mucho juntas.
 
@@ -64,6 +73,8 @@ La diferencia de tamaño es la más fuerte, pero el perfil de tráfico también 
 
 **Lo que no prueba:**
 - No dice por qué difieren las terminales: puede ser por contratos con navieras, equipamiento o espacio.
+- No aplica a otras terminales ni a otros periodos: son estas cuatro, en 2020–2026.
+- El modelo supone una diferencia entre terminales igual cada año (sin interacción terminal × año). Con una observación por terminal y año no se puede probar esa interacción, y la tendencia de CONTECON indica que no es del todo constante.
 - No predice meses.
 - Es un análisis anual, no mensual. Obtener meses exigiría descargar los EM de cada mes y restar acumulados.
 

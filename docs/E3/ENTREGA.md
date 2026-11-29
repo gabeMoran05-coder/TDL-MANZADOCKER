@@ -6,7 +6,7 @@ Equipo: Emilio Rodrigo Ayala Reynoso (Data Engineer) · Karol Gabriel Morán Ar�
 
 - **Optimización:** la normalización Banxico es 71–72 % más rápida con la misma salida. Se corrigió la captura cuando robots.txt responde 429 y cuando INEGI cambió sus encabezados.
 - **Dataset:** se publica el agregado DENUE por celda con datasheet y términos de libre uso del INEGI.
-- **Análisis:** la MANOVA muestra que las cuatro terminales difieren en tamaño y perfil de tráfico (Pillai = 1.92, p < 0.001, confirmado por permutación). El PCA resume la actividad mensual del puerto.
+- **Análisis:** la MANOVA muestra que en 2020–2026 las cuatro terminales difieren en tamaño y perfil de tráfico (Pillai = 1.92, p < 0.001; los valores p son optimistas por la correlación entre años, pero el orden entre terminales se repite los 7 años). El PCA resume la actividad mensual del puerto.
 
 ## Mapa de la rúbrica
 
@@ -16,7 +16,7 @@ Equipo: Emilio Rodrigo Ayala Reynoso (Data Engineer) · Karol Gabriel Morán Ar�
 | Ing. Datos | Dataset publicado (40) | [Datasheet](datasheet.md) · [CSV](../../data/oro/denue_celdas.csv) · [GeoJSON](../../data/oro/denue_celdas.geojson) | Completo |
 | Estadística | Matriz y normalidad (15) | [PCA, Mardia y Q-Q](multivariado.md#exploración-alternativa-un-mes-por-fila) · [MANOVA: Mardia y Box sobre residuos](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) | Completo |
 | Estadística | Componentes principales (35) | [Multivariado](multivariado.md) · [pca.json](../../calidad/e3/pca.json) · [gráficas](../../calidad/e3/pca_diagnosticos.png) | Completo |
-| Estadística | MANOVA (25) | [Multivariado](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) · [manova.json](../../calidad/e3/manova.json) · [datos por terminal](../../data/plata/terminal_trafico_anual.csv) | Wilks y Pillai, permutación, supuestos y contraste con varios ANOVA. Unidad anual (28 obs.) |
+| Estadística | MANOVA (25) | [Multivariado](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) · [manova.json](../../calidad/e3/manova.json) · [datos por terminal](../../data/plata/terminal_trafico_anual.csv) | Wilks y Pillai, permutación, supuestos (incluida la dependencia entre años), consistencia anual y contraste con varios ANOVA. Unidad anual (28 obs.) |
 | Estadística | Mapa en el tablero (15) | [Tablero](https://tdl-manzadocker.streamlit.app/) · [código](../../tablero/app.py) | PCA con interpretación |
 | Calidad | Cierre de auditoría (30) | [Calidad](calidad.md#auditoría-cruzada) | **Pendiente:** no se ha recibido el informe del equipo auditor |
 | Calidad | Modelos de proceso (25) | [Calidad](calidad.md#autoevaluación-de-proceso) | Completo |
@@ -80,7 +80,9 @@ Las capturas programadas del 26 y 27/11 fallaron en DENUE: INEGI cambió los enc
 - **Antes de la corrección:** con la descarga real del 27/11, el agregado tenía 0 celdas y la captura terminaba en error.
 - **Después:** con la misma descarga, 29 celdas y 635 establecimientos.
 
-La prueba se hizo en memoria, sin guardar en Bronce. Es un solo caso real y no mide una tasa de fallos.
+La prueba se hizo en memoria, sin guardar en Bronce.
+
+**En operación:** la corrección se unió a `main` el 28/11 (PR #7). La captura programada de ese día (21:35 UTC) terminó bien en ASIPONA, Banxico y DENUE, con 29 celdas ([bitácora](../../calidad/bitacora_captura.csv)). Las ejecuciones con fallo de DENUE fueron 2 de 2 antes de la corrección (26 y 27/11) y 0 de 1 después. Son pocas ejecuciones para hablar de una tasa; se seguirá midiendo con la bitácora diaria.
 
 ## Corrección medida de la captura: respuestas simuladas
 
@@ -118,7 +120,7 @@ Las mediciones dependen del equipo y del CSV Bronce; el JSON registra su SHA-256
 
 ## Dataset y ficha
 
-El agregado [DENUE por celda](../../data/oro/denue_celdas.csv) y su [datasheet](datasheet.md) ya están publicados en la etiqueta `e3`. Conservan los términos de libre uso y atribución del INEGI; no se asigna esa licencia a ASIPONA ni a Banxico. La ficha declara metodología, composición, supresión, limitaciones, fecha y hashes.
+El agregado [DENUE por celda](../../data/oro/denue_celdas.csv) y su [datasheet](datasheet.md) se publican en `main` con la edición de INEGI capturada el 28/11 (29 celdas, 612 establecimientos y 23 suprimidos). La versión del 19/11 se conserva en las etiquetas `e3` y `e3-revision-2`. Conservan los términos de libre uso y atribución del INEGI; no se asigna esa licencia a ASIPONA ni a Banxico. La ficha declara metodología, composición, supresión, limitaciones, fecha y hashes.
 
 ## Estado del paquete
 

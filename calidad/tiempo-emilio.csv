@@ -22,3 +22,7 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-22,22:00,22:07,0,revision,Unir la rama de cierre a main verificar CI y mover el tag e2 al commit final de main
 2026-11-27,20:34,20:48,0,revision,E3: pull y comparacion de etiquetas e3/e3-revision-1/e3-revision-2; diagnostico y correccion de la captura DENUE (encabezados en mayusculas); benchmark con memoria de proceso; reproduccion en copia limpia; gitleaks; actualizacion de ficha calidad datasheet y relatoria
 2026-11-27,20:48,22:00,0,codigo,E3: plan de cierre con base en el PDF; extraccion de trafico por terminal desde PDF en Bronce con validaciones y pruebas; MANOVA con permutacion y supuestos; mapa de rubrica en la ficha; relatoria con las seis preguntas
+2026-11-28,17:26,17:51,0,codigo,E3: datasheet con la captura DENUE del 28/11; indicadores con corte configurable (disponibilidad 15-28/11); seccion de terminales en el tablero y correccion de acentos; verificacion con Playwright
+2026-11-28,17:51,18:40,0,revision,E3: PR 8 y revision del CI; prompt actualizado para Gabriel con pendientes de entrega
+2026-11-29,16:21,16:41,0,codigo,E3: matiz de la MANOVA (autocorrelacion de residuos y consistencia anual); ajuste de documentos y tablero; pruebas y Playwright
+2026-11-29,16:41,17:00,0,planeacion,E3: lista de pendientes para la entrega; tiempos del 28 y 29/11 tomados de la conversacion con Claude Code

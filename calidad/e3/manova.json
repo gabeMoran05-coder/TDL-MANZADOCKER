@@ -65,7 +65,67 @@
         "TIMSA": 7
       }
     },
-    "independencia": "Las mismas terminales se observan cada año; el bloque año absorbe choques comunes, pero puede quedar correlación serial dentro de cada terminal."
+    "independencia": "Las mismas terminales se observan cada año; el bloque año absorbe choques comunes, pero queda correlación serial dentro de cada terminal (ver autocorrelacion_residuos): los valores p de la F y de la permutación son optimistas.",
+    "autocorrelacion_residuos": {
+      "pares": 24,
+      "lag1": {
+        "ln_total": 0.431609783610725,
+        "lr_expo_impo": 0.25560935504047927,
+        "lr_trans_impo": 0.5998586021391407
+      }
+    }
+  },
+  "consistencia_anual": {
+    "mayor_teu_total": {
+      "SSA": 7
+    },
+    "mayor_pct_transbordo": {
+      "SSA": 7
+    },
+    "menor_pct_transbordo": {
+      "OCUPA": 7
+    },
+    "mayor_pct_exportacion": {
+      "OCUPA": 7
+    },
+    "pct_transbordo_por_anio": {
+      "CONTECON": {
+        "2020": 27.9,
+        "2021": 27.3,
+        "2022": 23.0,
+        "2023": 20.4,
+        "2024": 11.9,
+        "2025": 7.6,
+        "2026": 6.2
+      },
+      "OCUPA": {
+        "2020": 10.8,
+        "2021": 4.8,
+        "2022": 2.4,
+        "2023": 1.9,
+        "2024": 0.9,
+        "2025": 0.5,
+        "2026": 0.8
+      },
+      "SSA": {
+        "2020": 39.4,
+        "2021": 33.9,
+        "2022": 27.3,
+        "2023": 25.9,
+        "2024": 22.3,
+        "2025": 24.3,
+        "2026": 25.7
+      },
+      "TIMSA": {
+        "2020": 27.9,
+        "2021": 18.3,
+        "2022": 8.3,
+        "2023": 10.2,
+        "2024": 10.2,
+        "2025": 7.2,
+        "2026": 17.9
+      }
+    }
   },
   "anova_separados": {
     "ln_total": {

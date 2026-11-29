@@ -118,6 +118,40 @@ def box_m(residuos: np.ndarray, grupos: np.ndarray) -> dict:
             "n_por_grupo": dict(zip(etiquetas, ns.tolist()))}
 
 
+def autocorrelacion_residuos(d: pd.DataFrame, residuos: np.ndarray) -> dict:
+    """Correlación lag 1 de residuos entre años consecutivos de la misma terminal.
+
+    Si es positiva, las observaciones de una terminal no son independientes y tanto la F
+    como la permutación dentro de cada año dan valores p optimistas.
+    """
+    orden = np.lexsort((d.anio.to_numpy(), d.terminal.to_numpy()))
+    terminal, anio, r = d.terminal.to_numpy()[orden], d.anio.to_numpy()[orden], residuos[orden]
+    pares = [(i, i + 1) for i in range(len(r) - 1)
+             if terminal[i] == terminal[i + 1] and anio[i + 1] == anio[i] + 1]
+    a, b = zip(*pares)
+    return {"pares": len(pares),
+            "lag1": {resp: float(np.corrcoef(r[list(a), j], r[list(b), j])[0, 1])
+                     for j, resp in enumerate(RESPUESTAS)}}
+
+
+def consistencia_anual(datos: pd.DataFrame) -> dict:
+    """¿Qué terminal ocupa el extremo cada año? Robusto a la dependencia entre años."""
+    d = datos.copy()
+    suma = d.teu_importacion + d.teu_exportacion + d.teu_transbordo
+    d["pct_exportacion"] = 100 * d.teu_exportacion / suma
+    d["pct_transbordo"] = 100 * d.teu_transbordo / suma
+    criterios = {"mayor_teu_total": ("teu_total", "idxmax"),
+                 "mayor_pct_transbordo": ("pct_transbordo", "idxmax"),
+                 "menor_pct_transbordo": ("pct_transbordo", "idxmin"),
+                 "mayor_pct_exportacion": ("pct_exportacion", "idxmax")}
+    resultado = {nombre: d.loc[getattr(d.groupby("anio")[col], f)(), "terminal"].value_counts().to_dict()
+                 for nombre, (col, f) in criterios.items()}
+    resultado["pct_transbordo_por_anio"] = {
+        t: {int(a): round(float(v), 1) for a, v in fila.items()}
+        for t, fila in d.pivot(index="terminal", columns="anio", values="pct_transbordo").iterrows()}
+    return resultado
+
+
 def analizar(datos: pd.DataFrame, permutaciones: int = PERMUTACIONES) -> dict:
     from statsmodels.formula.api import ols
     from statsmodels.multivariate.manova import MANOVA
@@ -153,8 +187,11 @@ def analizar(datos: pd.DataFrame, permutaciones: int = PERMUTACIONES) -> dict:
         "supuestos": {"mardia_residuos": mardia(residuos),
                       "box_m_residuos": box_m(residuos, d.terminal.to_numpy()),
                       "independencia": ("Las mismas terminales se observan cada año; el bloque año "
-                                        "absorbe choques comunes, pero puede quedar correlación "
-                                        "serial dentro de cada terminal.")},
+                                        "absorbe choques comunes, pero queda correlación serial "
+                                        "dentro de cada terminal (ver autocorrelacion_residuos): "
+                                        "los valores p de la F y de la permutación son optimistas."),
+                      "autocorrelacion_residuos": autocorrelacion_residuos(d, residuos)},
+        "consistencia_anual": consistencia_anual(d),
         "anova_separados": anovas,
         "perfil_promedio_pct": {t: fila.to_dict() for t, fila in medias.iterrows()},
     }

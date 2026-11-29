@@ -170,3 +170,18 @@ def test_manova_manual_coincide_con_statsmodels():
     assert propio["pillai"] == pytest.approx(tabla.loc["Pillai's trace", "Value"], rel=1e-8)
     corto = manova_e3.permutacion(d, n=19, semilla=1)
     assert 0 < corto["p_pillai"] <= 1 and corto["permutaciones"] == 19
+
+
+def test_diagnosticos_de_dependencia_y_consistencia_anual():
+    import numpy as np
+
+    from scripts import manova_e3
+
+    d = manova_e3.preparar(pd.read_csv(RAIZ / tt.SALIDA))
+    # residuos que crecen con el año dentro de cada terminal: autocorrelación positiva
+    residuos = np.column_stack([d.anio.to_numpy(float) - d.anio.mean()] * 3)
+    auto = manova_e3.autocorrelacion_residuos(d.iloc[::-1].reset_index(drop=True), residuos[::-1])
+    assert auto["pares"] == 24 and all(v == pytest.approx(1.0) for v in auto["lag1"].values())
+    c = manova_e3.consistencia_anual(d)
+    assert c["mayor_pct_transbordo"] == {"SSA": 7} and c["mayor_pct_exportacion"] == {"OCUPA": 7}
+    assert c["pct_transbordo_por_anio"]["CONTECON"][2020] == 27.9

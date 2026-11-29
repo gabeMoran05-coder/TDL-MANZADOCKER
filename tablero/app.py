@@ -140,9 +140,10 @@ def mostrar_manova() -> None:
         wilks = m["manova_terminal"]["Wilks' lambda"]
         st.subheader("¿Todas las terminales mueven lo mismo?")
         st.write(
-            "No. Cada terminal tiene su propio perfil de tráfico: **SSA** concentra el transbordo "
-            "(contenedores que solo cambian de buque y no salen por carretera) y **OCUPA** es la más "
-            "exportadora. Para retirar importaciones, el volumen está sobre todo en CONTECON y SSA."
+            "No. Entre 2020 y 2026 cada terminal tuvo su propio perfil de tráfico: **SSA** concentró "
+            "el transbordo (contenedores que solo cambian de buque y no salen por carretera) y "
+            "**OCUPA** fue la más exportadora, los 7 años. En TEU de importación, los mayores "
+            "volúmenes están en CONTECON y SSA."
         )
         orden_terminal = (perfil[perfil.trafico == "Importación"]
                           .sort_values("pct", ascending=False).terminal.tolist())
@@ -171,7 +172,9 @@ def mostrar_manova() -> None:
             f"(acumulados anuales publicados por ASIPONA; {anios[-1]} hasta octubre). "
             f"MANOVA con el año como bloque: lambda de Wilks {wilks['valor']:.4f}, traza de Pillai "
             f"{pillai['valor']:.2f}, p < 0.001; una prueba de permutación da el mismo resultado. "
-            "Son 7 años por terminal: muestra pequeña. Describe diferencias, no sus causas."
+            "Son 7 años por terminal y los años de una misma terminal se parecen entre sí, así que "
+            "el valor p es optimista; el orden entre terminales se repite cada año. "
+            "Describe diferencias, no sus causas."
         )
     except (OSError, ValueError, KeyError, IndexError):
         st.info("No se pudo cargar la comparación entre terminales.")

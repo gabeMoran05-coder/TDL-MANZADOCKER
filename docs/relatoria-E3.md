@@ -55,7 +55,8 @@ Medir bien exige fijar la entrada: la misma versión tardó 8.17 s y 1.65 s en c
 ### Análisis Estadístico
 
 - La MANOVA (Wilks 0.0011, Pillai 1.92, p < 0.001; permutación p = 0.0001) muestra perfiles distintos por terminal: SSA concentra el transbordo (28 %) y OCUPA la exportación (57 %).
-- Los supuestos no se rechazan (Mardia p = 0.24 y 0.97; Box p = 0.22), pero con 7 observaciones por terminal tienen poca potencia. Por eso se agregó una prueba de permutación.
+- Mardia y Box no rechazan (p = 0.24 y 0.97; p = 0.22), pero con 7 observaciones por terminal tienen poca potencia.
+- La independencia no se cumple del todo: los residuos de cada terminal se correlacionan de un año al siguiente (0.26 a 0.60), así que los valores p son optimistas. Lo que sostiene la conclusión es que el efecto es muy grande y que el orden se repite los 7 años: SSA siempre lidera el transbordo y OCUPA la exportación.
 
 ### Calidad en los Sistemas de Información
 

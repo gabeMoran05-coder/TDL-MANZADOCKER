@@ -12,7 +12,7 @@ Equipo: Emilio Rodrigo Ayala Reynoso (Data Engineer) · Karol Gabriel Morán Ar�
 
 | Materia | Criterio (puntos) | Evidencia | Estado |
 |---|---|---|---|
-| Ing. Datos | Optimización medida (50) | [Abajo en esta ficha](#optimización-de-normalización-entrada-real) · [benchmark con memoria de proceso](../../calidad/e3/benchmark_proceso.json) · [captura simulada](../../calidad/e3/benchmark_captura.json) | Tiempo −71.2 %; errores de decisión 100 → 0 (simulación); DENUE 0 → 29 celdas (real); memoria sin cambio. Sin experimento E2 ni auditoría que aplicar |
+| Ing. Datos | Optimización medida (50) | [Abajo en esta ficha](#optimización-de-normalización-entrada-real) · [benchmark con memoria de proceso](../../calidad/e3/benchmark_proceso.json) · [captura simulada](../../calidad/e3/benchmark_captura.json) | Tiempo −71.2 %; errores de decisión 100 → 0 (simulación); DENUE 0 → 29 celdas (real); memoria sin cambio. Sin experimento E2; el informe de auditoría llegó el 29/11, después de esta optimización, y sus recomendaciones se atendieron en el [cierre de auditoría](calidad.md#auditoría-cruzada) sin medición antes y después |
 | Ing. Datos | Dataset publicado (40) | [Datasheet](datasheet.md) · [CSV](../../data/oro/denue_celdas.csv) · [GeoJSON](../../data/oro/denue_celdas.geojson) | Completo |
 | Estadística | Matriz y normalidad (15) | [PCA, Mardia y Q-Q](multivariado.md#exploración-alternativa-un-mes-por-fila) · [MANOVA: Mardia y Box sobre residuos](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) | Completo |
 | Estadística | Componentes principales (35) | [Multivariado](multivariado.md) · [pca.json](../../calidad/e3/pca.json) · [gráficas](../../calidad/e3/pca_diagnosticos.png) | Completo |
@@ -126,7 +126,7 @@ El agregado [DENUE por celda](../../data/oro/denue_celdas.csv) y su [datasheet](
 
 [Relatoría](../relatoria-E3.md) · [Análisis multivariado](multivariado.md) · [Calidad y Sello TDL](calidad.md). El PCA describe meses del puerto. La MANOVA por terminal se hizo con acumulados anuales, porque los EM no publican tráfico por terminal y mes. Se verificaron con evidencia:
 - 0 secretos en el historial.
-- Cobertura de 94.78 %.
+- Cobertura de 94.47 % de `src` con 112 pruebas (29/11).
 - Reproducción interna de los resultados E3.
 
 Siguen pendientes:
@@ -135,4 +135,4 @@ Siguen pendientes:
 - La reproducción por un tercero externo.
 - La disponibilidad de captura: 78.57 % en 14–27/11, por el fallo de DENUE.
 
-El sello no se declara obtenido. El formulario oficial no fue proporcionado. La etiqueta `e3` original ya existe y no se ha sobrescrito; esta revisión se identifica como `e3-revision-2`. Si el formulario exige exclusivamente `e3`, el equipo debe acordar cómo proceder antes de cambiar la etiqueta original.
+El sello no se declara obtenido. El formulario oficial no fue proporcionado. La etiqueta `e3` original ya existe y no se ha sobrescrito; las revisiones se identifican como `e3-revision-1`, `e3-revision-2`, etc., y la vigente es la más reciente. Si el formulario exige exclusivamente `e3`, el equipo debe acordar cómo proceder antes de cambiar la etiqueta original.

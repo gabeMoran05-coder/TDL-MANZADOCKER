@@ -3,6 +3,8 @@
 **Responsable:** Emilio Rodrigo Ayala Reynoso · **Versión:** 1.0, 12 de noviembre de 2026
 **Revisión pendiente por:** Karol Gabriel Morán Aréchiga (en el pull request de `emilio/e1`)
 
+> **Actualización 29/11/2026 (auditoría cruzada, H10):** la columna «Estado al 12/11» se conserva como registro histórico. RF-11, RF-12 y RNF-10 quedaron integrados en la etiqueta `e1` (13/11); su estado vigente se anota en la misma fila.
+
 Cada requerimiento se revisó contra las cuatro características de un buen requerimiento:
 - **Necesario:** tiene un origen (la pregunta del cliente, un objetivo de calidad o una regla del proyecto).
 - **No ambiguo:** usa un número o una condición concreta, no adjetivos.
@@ -25,8 +27,8 @@ Cada requerimiento se revisó contra las cuatro características de un buen requ
 | RF-08 | Los atípicos se marcan con IQR y puntaje robusto y se conservan; no se eliminan. | E1 (atípicos), entrevista (P1: las caídas por tifones son reales) | `test_atipicos_conservados_y_ajuste_sin_prueba`; columna `es_atipico_teu` en Oro | Cumple |
 | RF-09 | Las escalas Min-Max y Z-Score se ajustan solo con los meses de entrenamiento (sin los 6 meses de prueba). | E1 (normalización) | `test_escalas_y_variable_constante`; `data/oro/parametros_transformacion.json` | Cumple |
 | RF-10 | Las fuentes se integran en Oro con una sola fila por mes; un mes con datos de Banxico incompletos no entra. | E1 (integración) | `test_conflictos_banxico`, `test_contrato_oro_estricto`; columna `fix_mes_completo` | Cumple |
-| RF-11 | El tablero publica el pronóstico de TEU del siguiente mes con su intervalo de predicción del 95% y una frase para el cliente. | P, E1 (Estadística) | Revisión del tablero publicado; contrato de `data/oro/pronostico_teu.csv` (`li_95 <= valor <= ls_95`) | En construcción |
-| RF-12 | El modelo de pronóstico publicado es el de menor error (MAE, RMSE, MAPE) en los 6 meses de prueba entre SES, Holt, Holt-Winters y SARIMA. | E1 (Estadística) | `data/oro/pronostico_metricas.json`; notebook `laboratorio/E1_pronostico.ipynb` | En construcción (Gabriel) |
+| RF-11 | El tablero publica el pronóstico de TEU del siguiente mes con su intervalo de predicción del 95% y una frase para el cliente. | P, E1 (Estadística) | Revisión del tablero publicado; contrato de `data/oro/pronostico_teu.csv` (`li_95 <= valor <= ls_95`) | En construcción · **29/11: cumplido en `e1`** (tablero lee `data/oro/pronostico_teu.csv`; contrato en `tests/test_pronostico.py`) |
+| RF-12 | El modelo de pronóstico publicado es el de menor error (MAE, RMSE, MAPE) en los 6 meses de prueba entre SES, Holt, Holt-Winters y SARIMA. | E1 (Estadística) | `data/oro/pronostico_metricas.json`; notebook `laboratorio/E1_pronostico.ipynb` | En construcción (Gabriel) · **29/11: cumplido con matiz.** Se publicó SES, el de menor MAPE (6.48 %); por MAE gana Holt-Winters y por RMSE SARIMA. El criterio aplicado fue MAPE con desempate RMSE y MAE (`pronostico_metricas.json`) |
 
 ## 2. Requerimientos no funcionales
 
@@ -41,7 +43,7 @@ Cada requerimiento se revisó contra las cuatro características de un buen requ
 | RNF-07 | **Respaldo:** cada captura genera un respaldo de Bronce verificado por SHA-256 y lo conserva 90 días. | E1 (seguridad) | `src/respaldo.py`; artefacto `respaldo-bronce-<id>` en Actions; `calidad/e1/respaldo_prueba.json` | Cumple localmente; primer artefacto en la siguiente captura |
 | RNF-08 | **Ética del scraping:** cada petición respeta robots.txt, se identifica con un User-Agent con la URL del repositorio y espera al menos 1 s entre peticiones al mismo dominio. | R (scraping ético) | `extractores/base.py` (`ExtractorEtico`, pausa mínima de 1.5 s) | Cumple |
 | RNF-09 | **Privacidad:** el repositorio no contiene nombres, teléfonos ni correos de personas entrevistadas. | R (cero datos personales) | Revisión de `docs/` en cada pull request (lista de comprobación del plan SQA) | Cumple |
-| RNF-10 | **Usabilidad:** el tablero se lee sin desplazamiento horizontal en un teléfono de 375 px de ancho. | P (cliente no técnico) | Prueba con Playwright en escritorio y móvil (capturas en el PR) | En construcción |
+| RNF-10 | **Usabilidad:** el tablero se lee sin desplazamiento horizontal en un teléfono de 375 px de ancho. | P (cliente no técnico) | Prueba con Playwright en escritorio y móvil (capturas en el PR) | En construcción · **29/11: cumplido**; verificado con Playwright a 375 px sin desbordamiento (E3, 27-29/11) |
 
 ## 3. Requerimientos revisados y reescritos
 

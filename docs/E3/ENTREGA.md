@@ -18,11 +18,11 @@ Equipo: Emilio Rodrigo Ayala Reynoso (Data Engineer) · Karol Gabriel Morán Ar�
 | Estadística | Componentes principales (35) | [Multivariado](multivariado.md) · [pca.json](../../calidad/e3/pca.json) · [gráficas](../../calidad/e3/pca_diagnosticos.png) | Completo |
 | Estadística | MANOVA (25) | [Multivariado](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) · [manova.json](../../calidad/e3/manova.json) · [datos por terminal](../../data/plata/terminal_trafico_anual.csv) | Wilks y Pillai, permutación, supuestos (incluida la dependencia entre años), consistencia anual y contraste con varios ANOVA. Unidad anual (28 obs.) |
 | Estadística | Mapa en el tablero (15) | [Tablero](https://tdl-manzadocker.streamlit.app/) · [código](../../tablero/app.py) | PCA con interpretación |
-| Calidad | Cierre de auditoría (30) | [Calidad](calidad.md#auditoría-cruzada) | **Pendiente:** no se ha recibido el informe del equipo auditor |
+| Calidad | Cierre de auditoría (30) | [Calidad](calidad.md#auditoría-cruzada) · [reporte del equipo auditor](auditoria/reporte-auditoria-cruzada-e1.pdf) | Informe recibido el 29/11: 0 críticos, 10 mayores, 4 menores. Cada uno tiene acción, evidencia y estado: 6 cerrados, 4 parciales y 4 abiertos con responsable |
 | Calidad | Modelos de proceso (25) | [Calidad](calidad.md#autoevaluación-de-proceso) | Completo |
 | Calidad | Retrospectiva PSP (25) | [Calidad](calidad.md#retrospectiva-psp) | Con registros reales; sin estimaciones previas |
 | Calidad | Tendencias (10) | [Calidad](calidad.md#tendencia-aplicada-observabilidad-de-datos) | Completo |
-| Calidad | Solicitud del Sello TDL | [Calidad](calidad.md#evaluación-del-sello-tdl) | Cumplen completitud, cobertura y secretos. No cumplen disponibilidad ni auditoría. Reproducibilidad parcial |
+| Calidad | Solicitud del Sello TDL | [Calidad](calidad.md#evaluación-del-sello-tdl) | Cumplen completitud, cobertura, secretos y cero críticos de auditoría. No cumple disponibilidad. Reproducibilidad parcial |
 | Las tres | Relatoría (10) | [relatoria-E3.md](../relatoria-E3.md) | Completo |
 
 Comandos para reproducir:
@@ -97,7 +97,7 @@ Se detectó que una respuesta **HTTP 429 en robots.txt** se trataba como permiso
 
 En esta prueba los errores de decisión bajaron de 25 % a 0 %; los 100 casos 429 dejaron de autorizar descargas. El tiempo **aumentó** aproximadamente 38.2 % en esta carga pequeña y simulada; no se presenta como mejora de velocidad de captura. La memoria rastreada disminuyó aproximadamente 3.9 %, sin equivaler al uso total del proceso. [Datos completos](../../calidad/e3/benchmark_captura.json), [código](../../extractores/base.py) y [pruebas](../../tests/test_extractor_base.py).
 
-La mejora de 429 es una corrección identificada al revisar el código. No se localizó el resultado de un experimento factorial E2 ni un informe de auditoría cruzada; por ello no se atribuye a ninguno ni se afirma cumplido el requisito del documento integrador de aplicar su combinación ganadora o recomendaciones. Tampoco se cuantifica una reducción de fallos reales en producción.
+La mejora de 429 es una corrección identificada al revisar el código. No se localizó el resultado de un experimento factorial E2, y el informe de auditoría cruzada llegó hasta el 29/11, después de esta optimización; por ello no se atribuye a ninguno ni se afirma cumplido el requisito del documento integrador de aplicar su combinación ganadora o recomendaciones. Tampoco se cuantifica una reducción de fallos reales en producción.
 
 ### Reproducción
 
@@ -130,7 +130,7 @@ El agregado [DENUE por celda](../../data/oro/denue_celdas.csv) y su [datasheet](
 - Reproducción interna de los resultados E3.
 
 Siguen pendientes:
-- La auditoría cruzada.
+- Los hallazgos mayores abiertos de la auditoría (H1, H9, H13 y H14), con responsable.
 - El experimento E2.
 - La reproducción por un tercero externo.
 - La disponibilidad de captura: 78.57 % en 14–27/11, por el fallo de DENUE.

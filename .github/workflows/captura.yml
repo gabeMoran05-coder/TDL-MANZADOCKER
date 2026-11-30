@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4, fijada por SHA
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
           cache: pip
@@ -41,11 +41,13 @@ jobs:
         run: python -m src.e2
 
       - name: Medir fiabilidad y disponibilidad con la bitácora
+        id: fiabilidad
         if: always()
         continue-on-error: true
         run: python -m src.fiabilidad
 
       - name: Respaldar Bronce y verificar la restauración
+        id: respaldo
         if: always()
         continue-on-error: true
         run: |
@@ -54,7 +56,7 @@ jobs:
 
       - name: Conservar el respaldo de Bronce (90 días)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4
         with:
           name: respaldo-bronce-${{ github.run_id }}
           path: ${{ runner.temp }}/respaldo_bronce.zip
@@ -74,6 +76,10 @@ jobs:
           git pull --rebase origin ${{ github.ref_name }}
           git push
 
-      - name: Marcar la ejecución como fallida si captura o pipeline fallaron
-        if: steps.captura.outcome == 'failure' || steps.pipeline.outcome == 'failure'
+      # Los pasos usan continue-on-error para que la bitácora se guarde siempre; aquí se
+      # marca en rojo si cualquiera falló, sin ocultar fiabilidad ni respaldo (auditoría H8).
+      - name: Marcar la ejecución como fallida si algún paso falló
+        if: >-
+          steps.captura.outcome == 'failure' || steps.pipeline.outcome == 'failure' ||
+          steps.fiabilidad.outcome == 'failure' || steps.respaldo.outcome == 'failure'
         run: exit 1

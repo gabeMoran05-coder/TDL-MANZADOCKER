@@ -439,4 +439,5 @@ def main() -> None:
                "Sello TDL: en evaluación.")
 
 
-main()
+if __name__ == "__main__":  # Streamlit corre el script como __main__; importarlo no lo ejecuta
+    main()

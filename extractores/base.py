@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import os
 import time
 import urllib.robotparser
 from datetime import datetime, timezone
@@ -101,6 +102,34 @@ def ahora_utc() -> str:
 
 def sha256(datos: bytes) -> str:
     return hashlib.sha256(datos).hexdigest()
+
+
+def contar_filas_csv(ruta: Path) -> int:
+    """Filas de datos de un CSV existente (0 si no existe)."""
+    if not ruta.exists():
+        return 0
+    with ruta.open(encoding="utf-8", newline="") as f:
+        return sum(1 for _ in csv.DictReader(f))
+
+
+def escribir_csv_atomico(ruta: Path, campos: list[str], filas: list[dict],
+                         minimo: int = 0) -> None:
+    """Escribe en un temporal y lo publica con os.replace: nunca queda un CSV a medias.
+
+    Si hay menos de `minimo` filas no se escribe nada y se lanza un error. Así una
+    respuesta vacía o un año que no se encontró no reemplazan en silencio una tabla
+    completa (auditoría H7).
+    """
+    if len(filas) < minimo:
+        raise ValueError(f"{ruta.name}: {len(filas)} filas nuevas contra {minimo} previas; "
+                         "no se sobrescribe")
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    temporal = ruta.with_name(ruta.name + ".tmp")
+    with temporal.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=campos)
+        w.writeheader()
+        w.writerows(filas)
+    os.replace(temporal, ruta)
 
 
 def registrar_bitacora(fila: dict) -> None:

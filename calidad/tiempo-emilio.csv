@@ -26,3 +26,5 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-28,17:51,18:40,0,revision,E3: PR 8 y revision del CI; prompt actualizado para Gabriel con pendientes de entrega
 2026-11-29,16:21,16:41,0,codigo,E3: matiz de la MANOVA (autocorrelacion de residuos y consistencia anual); ajuste de documentos y tablero; pruebas y Playwright
 2026-11-29,16:41,17:00,0,planeacion,E3: lista de pendientes para la entrega; tiempos del 28 y 29/11 tomados de la conversacion con Claude Code
+2026-11-29,17:00,17:36,0,revision,E3: union del PR 8 autorizada por Gabriel; verificacion de CI y tablero publico; etiqueta e3-revision-3; requisitos de auditoria en el PDF del proyecto; solicitud de auditoria al otro equipo
+2026-11-29,18:27,18:39,0,revision,E3: cierre de la auditoria cruzada (14 hallazgos): workflows (fallos visibles; acciones por SHA; checksum de gitleaks); captura atomica sin perdidas silenciosas; documentos sincronizados; notebook sin ruta local; dependencias

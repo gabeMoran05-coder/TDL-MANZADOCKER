@@ -1,0 +1,135 @@
+{
+ "generado_utc": "2026-11-30T04:34:19Z",
+ "recomendacion": "Auditoría cruzada H7: escritura atómica y sin pérdidas silenciosas",
+ "version_antes": "db0a7c7",
+ "version_despues": "árbol de trabajo (emilio/e3-auditoria)",
+ "entradas": {
+  "asipona": {
+   "ruta": "data/bronce/asipona/em_mensual.csv",
+   "sha256": "d04eb674c8de3daa1da7947501b53b4dbf39505a928847142905e997a3e2feb6",
+   "filas": 648
+  },
+  "banxico": {
+   "ruta": "data/bronce/banxico/tipo_cambio_fix.csv",
+   "sha256": "c96f798bca7a0c2837b31c5f56138eea1ec406d78dd3d4814ab5c740700a4a32",
+   "filas": 1486
+  }
+ },
+ "entorno": {
+  "python": "3.14.7",
+  "sistema": "Windows-11-10.0.26200-SP0"
+ },
+ "nota": "Fallas simuladas sobre la tabla real de Bronce, sin red. Mide el comportamiento ante la falla, no cuántas veces ocurre en operación.",
+ "resumen": {
+  "antes": {
+   "casos_con_falla": 3,
+   "fallas_silenciosas": 2,
+   "filas_perdidas": 481,
+   "tablas_alteradas": 2
+  },
+  "despues": {
+   "casos_con_falla": 3,
+   "fallas_silenciosas": 0,
+   "filas_perdidas": 0,
+   "tablas_alteradas": 0
+  }
+ },
+ "corridas": [
+  {
+   "version": "antes",
+   "caso": "asipona_completa",
+   "resultado": "ok",
+   "error": "",
+   "segundos": 7.1015,
+   "filas_tabla_antes": 648,
+   "filas_tabla_despues": 648,
+   "filas_perdidas": 0,
+   "tabla_intacta": true,
+   "falla_silenciosa": false
+  },
+  {
+   "version": "despues",
+   "caso": "asipona_completa",
+   "resultado": "ok",
+   "error": "",
+   "segundos": 7.0682,
+   "filas_tabla_antes": 648,
+   "filas_tabla_despues": 648,
+   "filas_perdidas": 0,
+   "tabla_intacta": true,
+   "falla_silenciosa": false
+  },
+  {
+   "version": "antes",
+   "caso": "asipona_falta_un_anio",
+   "resultado": "ok",
+   "error": "",
+   "segundos": 5.7242,
+   "filas_tabla_antes": 648,
+   "filas_tabla_despues": 516,
+   "filas_perdidas": 132,
+   "tabla_intacta": false,
+   "falla_silenciosa": true
+  },
+  {
+   "version": "despues",
+   "caso": "asipona_falta_un_anio",
+   "resultado": "error",
+   "error": "ValueError: em_mensual.csv: 516 filas nuevas contra 648 previas; no se sobrescribe",
+   "segundos": 5.7771,
+   "filas_tabla_antes": 648,
+   "filas_tabla_despues": 648,
+   "filas_perdidas": 0,
+   "tabla_intacta": true,
+   "falla_silenciosa": false
+  },
+  {
+   "version": "antes",
+   "caso": "asipona_falla_al_escribir",
+   "resultado": "error",
+   "error": "OSError: escritura interrumpida (simulada)",
+   "segundos": 7.0021,
+   "filas_tabla_antes": 648,
+   "filas_tabla_despues": 299,
+   "filas_perdidas": 349,
+   "tabla_intacta": false,
+   "falla_silenciosa": false
+  },
+  {
+   "version": "despues",
+   "caso": "asipona_falla_al_escribir",
+   "resultado": "error",
+   "error": "OSError: escritura interrumpida (simulada)",
+   "segundos": 7.0469,
+   "filas_tabla_antes": 648,
+   "filas_tabla_despues": 648,
+   "filas_perdidas": 0,
+   "tabla_intacta": true,
+   "falla_silenciosa": false
+  },
+  {
+   "version": "antes",
+   "caso": "banxico_sin_series",
+   "resultado": "ok",
+   "error": "",
+   "segundos": 0.0273,
+   "filas_tabla_antes": 1486,
+   "filas_tabla_despues": 1486,
+   "filas_perdidas": 0,
+   "tabla_intacta": true,
+   "falla_silenciosa": true
+  },
+  {
+   "version": "despues",
+   "caso": "banxico_sin_series",
+   "resultado": "error",
+   "error": "ValueError: Respuesta de Banxico sin series: no se actualiza la tabla",
+   "segundos": 0.0143,
+   "filas_tabla_antes": 1486,
+   "filas_tabla_despues": 1486,
+   "filas_perdidas": 0,
+   "tabla_intacta": true,
+   "falla_silenciosa": false
+  }
+ ]
+}

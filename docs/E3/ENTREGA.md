@@ -12,7 +12,7 @@ Equipo: Emilio Rodrigo Ayala Reynoso (Data Engineer) · Karol Gabriel Morán Ar�
 
 | Materia | Criterio (puntos) | Evidencia | Estado |
 |---|---|---|---|
-| Ing. Datos | Optimización medida (50) | [Abajo en esta ficha](#optimización-de-normalización-entrada-real) · [benchmark con memoria de proceso](../../calidad/e3/benchmark_proceso.json) · [captura simulada](../../calidad/e3/benchmark_captura.json) | Tiempo −71.2 %; errores de decisión 100 → 0 (simulación); DENUE 0 → 29 celdas (real); memoria sin cambio. Sin experimento E2; el informe de auditoría llegó el 29/11, después de esta optimización, y sus recomendaciones se atendieron en el [cierre de auditoría](calidad.md#auditoría-cruzada) sin medición antes y después |
+| Ing. Datos | Optimización medida (50) | [Abajo en esta ficha](#optimización-de-normalización-entrada-real) · [recomendación de auditoría medida](#recomendación-de-la-auditoría-aplicada-y-medida) · [benchmark con memoria de proceso](../../calidad/e3/benchmark_proceso.json) · [captura simulada](../../calidad/e3/benchmark_captura.json) | Tiempo −71.2 %; errores de decisión 100 → 0 (simulación); DENUE 0 → 29 celdas (real); memoria sin cambio. **Recomendación H7 de la auditoría aplicada y medida:** filas perdidas 481 → 0 y fallas silenciosas 2 → 0 en 3 fallas simuladas sobre Bronce real. Sin experimento E2 |
 | Ing. Datos | Dataset publicado (40) | [Datasheet](datasheet.md) · [CSV](../../data/oro/denue_celdas.csv) · [GeoJSON](../../data/oro/denue_celdas.geojson) | Completo |
 | Estadística | Matriz y normalidad (15) | [PCA, Mardia y Q-Q](multivariado.md#exploración-alternativa-un-mes-por-fila) · [MANOVA: Mardia y Box sobre residuos](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) | Completo |
 | Estadística | Componentes principales (35) | [Multivariado](multivariado.md) · [pca.json](../../calidad/e3/pca.json) · [gráficas](../../calidad/e3/pca_diagnosticos.png) | Completo |
@@ -32,6 +32,7 @@ python -m src.terminales_trafico        # tabla por terminal y tráfico desde PD
 python -m scripts.manova_e3             # MANOVA y supuestos
 python -m scripts.analisis_e3           # PCA
 python -m scripts.benchmark_e3_proceso  # optimización con memoria de proceso
+python -m scripts.benchmark_auditoria_e3  # recomendación H7 de la auditoría, antes y después
 python -m pytest -q --cov=src
 ```
 
@@ -97,7 +98,33 @@ Se detectó que una respuesta **HTTP 429 en robots.txt** se trataba como permiso
 
 En esta prueba los errores de decisión bajaron de 25 % a 0 %; los 100 casos 429 dejaron de autorizar descargas. El tiempo **aumentó** aproximadamente 38.2 % en esta carga pequeña y simulada; no se presenta como mejora de velocidad de captura. La memoria rastreada disminuyó aproximadamente 3.9 %, sin equivaler al uso total del proceso. [Datos completos](../../calidad/e3/benchmark_captura.json), [código](../../extractores/base.py) y [pruebas](../../tests/test_extractor_base.py).
 
-La mejora de 429 es una corrección identificada al revisar el código. No se localizó el resultado de un experimento factorial E2, y el informe de auditoría cruzada llegó hasta el 29/11, después de esta optimización; por ello no se atribuye a ninguno ni se afirma cumplido el requisito del documento integrador de aplicar su combinación ganadora o recomendaciones. Tampoco se cuantifica una reducción de fallos reales en producción.
+La mejora de 429 es una corrección identificada al revisar el código. No se localizó el resultado de un experimento factorial E2, y el informe de auditoría cruzada llegó hasta el 29/11, después de esta optimización; por ello esta corrección no se atribuye a ninguno de los dos. La recomendación de la auditoría se aplicó y se midió aparte, en la sección siguiente. Tampoco se cuantifica una reducción de fallos reales en producción.
+
+## Recomendación de la auditoría aplicada y medida
+
+El informe de auditoría cruzada (29/11) recomendó en **H7** escritura atómica y que una captura vacía o incompleta no se registre como éxito. Se aplicó en `extractores/base.py` (`escribir_csv_atomico`), `asipona.py` y `banxico.py`, y se midió antes (`db0a7c7`, main antes del cierre) y después con [benchmark_auditoria_e3](../../scripts/benchmark_auditoria_e3.py):
+- **Entrada:** las tablas reales de Bronce (ASIPONA, 648 filas; Banxico, 1,486 filas).
+- **Ejecución:** cada caso corre en un proceso propio, sobre una copia temporal y sin red.
+- **Fallas:** son simuladas. Se mide cómo responde la captura ante la falla, no cuántas veces ocurre en operación.
+
+| Caso simulado | Antes | Después |
+|---|---|---|
+| Control: todos los EM disponibles | ok, 648 → 648 filas | ok, 648 → 648 filas (misma huella) |
+| No se descubre el EM de 2026 | **ok**, 648 → 516 filas (132 borradas en silencio) | error, tabla intacta |
+| La escritura se interrumpe a la mitad | error, 648 → 299 filas (tabla truncada) | error, tabla intacta |
+| Banxico responde sin series | **ok** con 0 registros | error, tabla intacta |
+
+| Indicador en los 3 casos con falla | Antes | Después |
+|---:|---:|---:|
+| Filas perdidas | 481 | 0 |
+| Fallas registradas como éxito | 2 | 0 |
+| Tablas alteradas | 2 | 0 |
+| Tiempo de la captura completa de ASIPONA (control) | 7.10 s | 7.07 s |
+
+- **Errores y calidad:** mejoran en los tres casos.
+- **Tiempo:** queda igual; la diferencia de 0.03 s es ruido de una sola corrida.
+
+[Resultados, huellas de entrada y entorno](../../calidad/e3/benchmark_auditoria.json). Para reproducir: `python -m scripts.benchmark_auditoria_e3`.
 
 ### Reproducción
 

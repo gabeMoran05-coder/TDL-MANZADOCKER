@@ -73,14 +73,21 @@ def mostrar_comparador(raiz: Path) -> tuple[list[dict], list[dict]]:
     costo_km = c1.number_input("Costo variable por kilómetro (MXN, sin esperas)", min_value=0.0, value=None)
     extras = c2.number_input("Otros costos del servicio (MXN)", min_value=0.0, value=0.0,
                             help="Casetas o maniobras que pague tu empresa. Cero si no aplican.")
+    incluir_casetas = st.checkbox('Agregar casetas estimadas manualmente', key='catalogo_incluir_casetas')
+    casetas = st.number_input('Casetas estimadas por el usuario (MXN)', min_value=0.0, value=None,
+                             help='Importe manual; no incluido en otros costos ni proporcionado por el motor.') if incluir_casetas else 0.0
+    if not incluir_casetas:
+        st.caption('La estimación no incluye casetas; su importe es desconocido.')
+    elif casetas is None:
+        st.info('Ingresa el importe manual de casetas para calcular el costo.')
     st.caption("Usa costos de tu unidad. Excluye del costo/km las partidas ya incluidas en costos "
                "fijos mensuales. La espera y el cobro se toman del escenario de operación de arriba.")
     filas, costos = [], {}
     for ruta in rutas:
         fila = {"Destino": ruta["destino"], "Distancia del servicio (km)": round(ruta["distancia_km"], 3),
                 "Recorrido": "Ida y regreso" if regreso else "Solo ida"}
-        if costo_km is not None:
-            costo = costear(ruta["distancia_km"], costo_km, extras,
+        if costo_km is not None and casetas is not None:
+            costo = costear(ruta["distancia_km"], costo_km, extras + casetas,
                             st.session_state.get("negocio_horas"), st.session_state.get("negocio_costo_hora"),
                             st.session_state.get("negocio_tarifa"))
             costos[ruta["destino_id"]] = costo
@@ -105,4 +112,12 @@ def mostrar_comparador(raiz: Path) -> tuple[list[dict], list[dict]]:
         st.dataframe(pd.DataFrame(catalogo)[["nombre", "tipo", "id_denue", "lat", "lon",
                                              "fecha_captura_utc", "registro_csv_origen"]], hide_index=True)
         st.markdown("[Fuente: INEGI, DENUE Colima](https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip)")
+    with st.expander("Buscar o seleccionar ubicaciones libres"):
+        from tablero.ubicaciones_libres import mostrar_libre
+
+        mostrar_libre(catalogo)
+    with st.expander("Consultar rutas y casetas de INEGI"):
+        from tablero.sakbe_ui import mostrar_sakbe
+
+        mostrar_sakbe()
     return catalogo, [r for r in rutas if r.get("coordenadas")]

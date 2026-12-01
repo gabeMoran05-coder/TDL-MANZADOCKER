@@ -28,3 +28,11 @@ data/_tmp/
 
 # Capturas y registros de pruebas con Playwright (evidencia local, no se versiona)
 .playwright-mcp/
+
+# PortIQ frontend / backend local
+frontend/node_modules/
+frontend/.next/
+backend/*.sqlite3
+!/.env.example
+.state/
+frontend/.next-transferencia/

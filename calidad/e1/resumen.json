@@ -16,8 +16,8 @@
     }
   },
   "banxico": {
-    "aceptados": 1486,
-    "entrada": 1486,
+    "aceptados": 1487,
+    "entrada": 1487,
     "imputados": 0,
     "rechazados": 0
   },
@@ -36,10 +36,10 @@
     "terminales_trafico.py": "fcbd6da4953da903c4a55f2b5b635ba6881317a4330e9bc9af59b08a44ed9aeb"
   },
   "corte_entrenamiento": "2026-04-01",
-  "ejecucion_id": "a22fb639b4ced851",
+  "ejecucion_id": "ed41820ff598888a",
   "entradas_sha256": {
     "data/bronce/asipona/em_mensual.csv": "d04eb674c8de3daa1da7947501b53b4dbf39505a928847142905e997a3e2feb6",
-    "data/bronce/banxico/tipo_cambio_fix.csv": "c96f798bca7a0c2837b31c5f56138eea1ec406d78dd3d4814ab5c740700a4a32"
+    "data/bronce/banxico/tipo_cambio_fix.csv": "8da17714acb35f53ed3b61fc91ebf98c539136637746789f0b9152ba692c019f"
   },
   "estado": "ok",
   "meses_banxico": 71,
@@ -53,7 +53,7 @@
     "periodo_no_publicado": 11,
     "periodo_no_publicado; periodo_posterior_a_captura": 11
   },
-  "reduccion_banxico_pct": 95.2221,
+  "reduccion_banxico_pct": 95.2253,
   "terminales_mes": 280,
   "versiones": {
     "numpy": "2.5.5",

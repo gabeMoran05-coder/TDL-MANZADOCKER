@@ -20,7 +20,14 @@ from urllib.parse import unquote, urljoin
 
 import pdfplumber
 
-from extractores.base import RAIZ, ExtractorEtico, ahora_utc, sha256
+from extractores.base import (
+    RAIZ,
+    ExtractorEtico,
+    ahora_utc,
+    contar_filas_csv,
+    escribir_csv_atomico,
+    sha256,
+)
 
 SITIO = "https://www.puertomanzanillo.com.mx/"
 PAG_ESTADISTICAS = SITIO + "esps/0000209/estadisticas.html"
@@ -192,6 +199,8 @@ def procesar_pdf(ruta: Path, anio: int, mes_reporte: int, url: str,
                 "archivo_origen": ruta.relative_to(RAIZ).as_posix(),
                 "url_origen": url, "fecha_captura_utc": fecha,
             })
+    if not filas:
+        raise ValueError(f"{ruta.name}: no se encontraron las líneas esperadas en el PDF")
     return filas
 
 
@@ -215,11 +224,8 @@ def ejecutar() -> dict:
         ruta, es_nuevo = descargar(ext, anio, mes, url)
         nuevos += es_nuevo
         filas += procesar_pdf(ruta, anio, mes, url, fecha_captura(ruta))
-    TABLA.parent.mkdir(parents=True, exist_ok=True)
-    with TABLA.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CAMPOS_TABLA)
-        w.writeheader()
-        w.writerows(filas)
+    # Un año sin EM descubierto daría menos filas: se detiene en vez de borrarlo de la tabla.
+    escribir_csv_atomico(TABLA, CAMPOS_TABLA, filas, minimo=contar_filas_csv(TABLA))
     return {"registros": len(filas), "archivos_nuevos": nuevos}
 
 

@@ -41,7 +41,7 @@ Gabriel no tiene registros de tiempo E3; no se estiman horas que no se midieron.
   - Se corrigió y se agregó una prueba. Con la descarga real, el resultado pasó de 0 a 29 celdas.
 - **La memoria no bajó.** La mediana de tiempo bajó 71.2 %, pero el pico del proceso siguió en 124.8 MiB. Se reporta tal cual.
 - **No se pudo cumplir:**
-  - No llegó el informe de la auditoría cruzada.
+  - El informe de la auditoría cruzada llegó hasta el 29/11. Tenía 14 hallazgos, ninguno crítico. Ese día se cerraron 6 (entre ellos fallos de captura ocultos y escrituras no atómicas) y quedan 8 parciales o abiertos con responsable ([cierre](E3/calidad.md#auditoría-cruzada)). La recomendación H7 se midió antes y después con fallas simuladas sobre Bronce real: las filas perdidas bajaron de 481 a 0 ([medición](E3/ENTREGA.md#recomendación-de-la-auditoría-aplicada-y-medida)).
   - No existe el experimento E2, así que la optimización no aplica una «combinación ganadora».
 
 ## 5. ¿Qué aprendimos?

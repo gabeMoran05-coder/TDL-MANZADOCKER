@@ -7,6 +7,8 @@ La revisión se organiza con los tres pilares de la seguridad de la información
 
 ## 1. Resumen
 
+> **Nota 29/11/2026 (auditoría cruzada, H10):** las cifras de esta sección son del 12/11. La etiqueta `e1` (13/11) tiene 28 commits y 18 archivos en Bronce. El escaneo vigente de gitleaks, sobre 57 commits sin fusiones, está en `calidad/e3/secretos.json` (0 hallazgos) y se repite en cada push.
+
 | Revisión | Resultado del 12/11/2026 | Estado |
 |---|---|---|
 | Secretos en todo el historial de git (gitleaks) | **0 hallazgos** en 19 commits de todas las ramas | Cerrado; se repite en cada push (CI) |

@@ -35,6 +35,8 @@
 | Tres objetivos de calidad medibles | [propuesta.md §6](propuesta.md#6-arranque-del-sistema-de-calidad) | OC1 éxito programado ≥ 95% · OC2 conciliación con tolerancia ≤ 2 unidades en 100% de combinaciones · OC3 completitud 100% |
 | Revisión cruzada | Pendiente de realizar por un integrante y registrar nombre, fecha y resultado | La comprobación asistida de archivos no sustituye la revisión cruzada del equipo. |
 
+> **Nota 29/11/2026 (auditoría cruzada, H10):** después de esta ficha se agregó un segundo entrevistado (transportista nacional, 10/11), que el docente pidió usar como principal. La versión vigente de la entrevista es [propuesta.md §2](propuesta.md#2-entrevista-con-el-sector); el consentimiento de ese entrevistado sigue pendiente de confirmar.
+
 ## Pendientes para cerrar E0
 
 - Aclarar qué significa «valdría un 50%» y validar periodicidad y disposición de pago; no se presenta como precio confirmado.

@@ -18,7 +18,13 @@ import os
 import sys
 from datetime import date, datetime, timedelta, timezone
 
-from extractores.base import RAIZ, ExtractorEtico, ahora_utc
+from extractores.base import (
+    RAIZ,
+    ExtractorEtico,
+    ahora_utc,
+    contar_filas_csv,
+    escribir_csv_atomico,
+)
 
 SERIE = "SF43718"
 API = "https://www.banxico.org.mx/SieAPIRest/service/v1/series/{serie}/datos/{ini}/{fin}"
@@ -64,6 +70,9 @@ def ejecutar() -> dict:
         encoding="utf-8")
 
     # 2) Tabla acumulada: solo se agregan fechas nuevas (la primera captura manda)
+    if not isinstance(cuerpo, dict) or not cuerpo.get("bmx", {}).get("series"):
+        # La respuesta cruda ya quedó en Bronce para revisarla; no se registra como "ok".
+        raise ValueError("Respuesta de Banxico sin series: no se actualiza la tabla")
     series = cuerpo.get("bmx", {}).get("series", [])
     datos = series[0].get("datos", []) if series else []
     nuevas = 0
@@ -81,10 +90,8 @@ def ejecutar() -> dict:
                           "fecha_captura_utc": captura}
         nuevas += 1
 
-    with TABLA.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=CAMPOS)
-        w.writeheader()
-        w.writerows(previas[k] for k in sorted(previas))
+    escribir_csv_atomico(TABLA, CAMPOS, [previas[k] for k in sorted(previas)],
+                         minimo=contar_filas_csv(TABLA))
     return {"registros": nuevas, "archivos_nuevos": 1, "total_fechas": len(previas)}
 
 

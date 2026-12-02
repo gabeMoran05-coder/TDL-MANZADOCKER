@@ -12,17 +12,17 @@ Equipo: Emilio Rodrigo Ayala Reynoso (Data Engineer) · Karol Gabriel Morán Ar�
 
 | Materia | Criterio (puntos) | Evidencia | Estado |
 |---|---|---|---|
-| Ing. Datos | Optimización medida (50) | [Abajo en esta ficha](#optimización-de-normalización-entrada-real) · [benchmark con memoria de proceso](../../calidad/e3/benchmark_proceso.json) · [captura simulada](../../calidad/e3/benchmark_captura.json) | Tiempo −71.2 %; errores de decisión 100 → 0 (simulación); DENUE 0 → 29 celdas (real); memoria sin cambio. Sin experimento E2 ni auditoría que aplicar |
+| Ing. Datos | Optimización medida (50) | [Abajo en esta ficha](#optimización-de-normalización-entrada-real) · [recomendación de auditoría medida](#recomendación-de-la-auditoría-aplicada-y-medida) · [benchmark con memoria de proceso](../../calidad/e3/benchmark_proceso.json) · [captura simulada](../../calidad/e3/benchmark_captura.json) | Tiempo −71.2 %; errores de decisión 100 → 0 (simulación); DENUE 0 → 29 celdas (real); memoria sin cambio. **Recomendación H7 de la auditoría aplicada y medida:** filas perdidas 481 → 0 y fallas silenciosas 2 → 0 en 3 fallas simuladas sobre Bronce real. Sin experimento E2 |
 | Ing. Datos | Dataset publicado (40) | [Datasheet](datasheet.md) · [CSV](../../data/oro/denue_celdas.csv) · [GeoJSON](../../data/oro/denue_celdas.geojson) | Completo |
 | Estadística | Matriz y normalidad (15) | [PCA, Mardia y Q-Q](multivariado.md#exploración-alternativa-un-mes-por-fila) · [MANOVA: Mardia y Box sobre residuos](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) | Completo |
 | Estadística | Componentes principales (35) | [Multivariado](multivariado.md) · [pca.json](../../calidad/e3/pca.json) · [gráficas](../../calidad/e3/pca_diagnosticos.png) | Completo |
 | Estadística | MANOVA (25) | [Multivariado](multivariado.md#manova-las-cuatro-terminales-tienen-el-mismo-tamaño-y-perfil-de-tráfico) · [manova.json](../../calidad/e3/manova.json) · [datos por terminal](../../data/plata/terminal_trafico_anual.csv) | Wilks y Pillai, permutación, supuestos (incluida la dependencia entre años), consistencia anual y contraste con varios ANOVA. Unidad anual (28 obs.) |
 | Estadística | Mapa en el tablero (15) | [Tablero](https://tdl-manzadocker.streamlit.app/) · [código](../../tablero/app.py) | PCA con interpretación |
-| Calidad | Cierre de auditoría (30) | [Calidad](calidad.md#auditoría-cruzada) | **Pendiente:** no se ha recibido el informe del equipo auditor |
+| Calidad | Cierre de auditoría (30) | [Calidad](calidad.md#auditoría-cruzada) · [reporte del equipo auditor](auditoria/reporte-auditoria-cruzada-e1.pdf) | Informe recibido el 29/11: 0 críticos, 10 mayores, 4 menores. Cada uno tiene acción, evidencia y estado: 6 cerrados, 4 parciales y 4 abiertos con responsable |
 | Calidad | Modelos de proceso (25) | [Calidad](calidad.md#autoevaluación-de-proceso) | Completo |
 | Calidad | Retrospectiva PSP (25) | [Calidad](calidad.md#retrospectiva-psp) | Con registros reales; sin estimaciones previas |
 | Calidad | Tendencias (10) | [Calidad](calidad.md#tendencia-aplicada-observabilidad-de-datos) | Completo |
-| Calidad | Solicitud del Sello TDL | [Calidad](calidad.md#evaluación-del-sello-tdl) | Cumplen completitud, cobertura y secretos. No cumplen disponibilidad ni auditoría. Reproducibilidad parcial |
+| Calidad | Solicitud del Sello TDL | [Calidad](calidad.md#evaluación-del-sello-tdl) | Cumplen completitud, cobertura, secretos y cero críticos de auditoría. No cumple disponibilidad. Reproducibilidad parcial |
 | Las tres | Relatoría (10) | [relatoria-E3.md](../relatoria-E3.md) | Completo |
 
 Comandos para reproducir:
@@ -32,6 +32,7 @@ python -m src.terminales_trafico        # tabla por terminal y tráfico desde PD
 python -m scripts.manova_e3             # MANOVA y supuestos
 python -m scripts.analisis_e3           # PCA
 python -m scripts.benchmark_e3_proceso  # optimización con memoria de proceso
+python -m scripts.benchmark_auditoria_e3  # recomendación H7 de la auditoría, antes y después
 python -m pytest -q --cov=src
 ```
 
@@ -97,7 +98,33 @@ Se detectó que una respuesta **HTTP 429 en robots.txt** se trataba como permiso
 
 En esta prueba los errores de decisión bajaron de 25 % a 0 %; los 100 casos 429 dejaron de autorizar descargas. El tiempo **aumentó** aproximadamente 38.2 % en esta carga pequeña y simulada; no se presenta como mejora de velocidad de captura. La memoria rastreada disminuyó aproximadamente 3.9 %, sin equivaler al uso total del proceso. [Datos completos](../../calidad/e3/benchmark_captura.json), [código](../../extractores/base.py) y [pruebas](../../tests/test_extractor_base.py).
 
-La mejora de 429 es una corrección identificada al revisar el código. No se localizó el resultado de un experimento factorial E2 ni un informe de auditoría cruzada; por ello no se atribuye a ninguno ni se afirma cumplido el requisito del documento integrador de aplicar su combinación ganadora o recomendaciones. Tampoco se cuantifica una reducción de fallos reales en producción.
+La mejora de 429 es una corrección identificada al revisar el código. No se localizó el resultado de un experimento factorial E2, y el informe de auditoría cruzada llegó hasta el 29/11, después de esta optimización; por ello esta corrección no se atribuye a ninguno de los dos. La recomendación de la auditoría se aplicó y se midió aparte, en la sección siguiente. Tampoco se cuantifica una reducción de fallos reales en producción.
+
+## Recomendación de la auditoría aplicada y medida
+
+El informe de auditoría cruzada (29/11) recomendó en **H7** escritura atómica y que una captura vacía o incompleta no se registre como éxito. Se aplicó en `extractores/base.py` (`escribir_csv_atomico`), `asipona.py` y `banxico.py`, y se midió antes (`db0a7c7`, main antes del cierre) y después con [benchmark_auditoria_e3](../../scripts/benchmark_auditoria_e3.py):
+- **Entrada:** las tablas reales de Bronce (ASIPONA, 648 filas; Banxico, 1,486 filas).
+- **Ejecución:** cada caso corre en un proceso propio, sobre una copia temporal y sin red.
+- **Fallas:** son simuladas. Se mide cómo responde la captura ante la falla, no cuántas veces ocurre en operación.
+
+| Caso simulado | Antes | Después |
+|---|---|---|
+| Control: todos los EM disponibles | ok, 648 → 648 filas | ok, 648 → 648 filas (misma huella) |
+| No se descubre el EM de 2026 | **ok**, 648 → 516 filas (132 borradas en silencio) | error, tabla intacta |
+| La escritura se interrumpe a la mitad | error, 648 → 299 filas (tabla truncada) | error, tabla intacta |
+| Banxico responde sin series | **ok** con 0 registros | error, tabla intacta |
+
+| Indicador en los 3 casos con falla | Antes | Después |
+|---:|---:|---:|
+| Filas perdidas | 481 | 0 |
+| Fallas registradas como éxito | 2 | 0 |
+| Tablas alteradas | 2 | 0 |
+| Tiempo de la captura completa de ASIPONA (control) | 7.10 s | 7.07 s |
+
+- **Errores y calidad:** mejoran en los tres casos.
+- **Tiempo:** queda igual; la diferencia de 0.03 s es ruido de una sola corrida.
+
+[Resultados, huellas de entrada y entorno](../../calidad/e3/benchmark_auditoria.json). Para reproducir: `python -m scripts.benchmark_auditoria_e3`.
 
 ### Reproducción
 
@@ -126,13 +153,13 @@ El agregado [DENUE por celda](../../data/oro/denue_celdas.csv) y su [datasheet](
 
 [Relatoría](../relatoria-E3.md) · [Análisis multivariado](multivariado.md) · [Calidad y Sello TDL](calidad.md). El PCA describe meses del puerto. La MANOVA por terminal se hizo con acumulados anuales, porque los EM no publican tráfico por terminal y mes. Se verificaron con evidencia:
 - 0 secretos en el historial.
-- Cobertura de 94.78 %.
+- Cobertura de 94.47 % de `src` con 112 pruebas (29/11).
 - Reproducción interna de los resultados E3.
 
 Siguen pendientes:
-- La auditoría cruzada.
+- Los hallazgos mayores abiertos de la auditoría (H1, H9, H13 y H14), con responsable.
 - El experimento E2.
 - La reproducción por un tercero externo.
 - La disponibilidad de captura: 78.57 % en 14–27/11, por el fallo de DENUE.
 
-El sello no se declara obtenido. El formulario oficial no fue proporcionado. La etiqueta `e3` original ya existe y no se ha sobrescrito; esta revisión se identifica como `e3-revision-2`. Si el formulario exige exclusivamente `e3`, el equipo debe acordar cómo proceder antes de cambiar la etiqueta original.
+El sello no se declara obtenido. El formulario oficial no fue proporcionado. La etiqueta `e3` original ya existe y no se ha sobrescrito; las revisiones se identifican como `e3-revision-1`, `e3-revision-2`, etc., y la vigente es la más reciente. Si el formulario exige exclusivamente `e3`, el equipo debe acordar cómo proceder antes de cambiar la etiqueta original.

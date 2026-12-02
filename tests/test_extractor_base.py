@@ -65,3 +65,48 @@ def test_respuesta_robots_no_convierte_saturacion_en_permiso(monkeypatch, codigo
         with pytest.raises(PermissionError):
             e.get('https://ejemplo.mx/datos')
         assert llamadas == ['https://ejemplo.mx/robots.txt']
+
+
+def test_csv_atomico_no_reemplaza_tabla_con_menos_filas(tmp_path):
+    """Auditoría H7: una captura incompleta no borra en silencio lo que ya había."""
+    from extractores.base import contar_filas_csv, escribir_csv_atomico
+
+    ruta = tmp_path / "tabla.csv"
+    filas = [{"a": 1, "b": 2}, {"a": 3, "b": 4}]
+    escribir_csv_atomico(ruta, ["a", "b"], filas)
+    original = ruta.read_bytes()
+    assert contar_filas_csv(ruta) == 2 and not ruta.with_name("tabla.csv.tmp").exists()
+    with pytest.raises(ValueError, match="no se sobrescribe"):
+        escribir_csv_atomico(ruta, ["a", "b"], filas[:1], minimo=contar_filas_csv(ruta))
+    assert ruta.read_bytes() == original
+
+
+def test_pdf_sin_lineas_esperadas_es_error(tmp_path, monkeypatch):
+    from extractores import asipona
+
+    class PdfVacio:
+        pages = []
+        def __enter__(self):
+            return self
+        def __exit__(self, *args):
+            return False
+
+    monkeypatch.setattr(asipona.pdfplumber, "open", lambda ruta: PdfVacio())
+    with pytest.raises(ValueError, match="no se encontraron"):
+        asipona.procesar_pdf(tmp_path / "EM-2030-01.pdf", 2030, 1, "https://ejemplo.mx", "")
+
+
+def test_respuesta_banxico_sin_series_no_se_registra_como_ok(tmp_path, monkeypatch):
+    from extractores import banxico
+
+    class Respuesta:
+        def json(self):
+            return {"error": {"mensaje": "token inválido"}}
+
+    monkeypatch.setenv("BANXICO_TOKEN", "prueba")
+    monkeypatch.setattr(banxico, "DIR", tmp_path)
+    monkeypatch.setattr(banxico, "TABLA", tmp_path / "tipo_cambio_fix.csv")
+    monkeypatch.setattr(banxico.ExtractorEtico, "get", lambda self, url, **k: Respuesta())
+    with pytest.raises(ValueError, match="sin series"):
+        banxico.ejecutar()
+    assert not (tmp_path / "tipo_cambio_fix.csv").exists()

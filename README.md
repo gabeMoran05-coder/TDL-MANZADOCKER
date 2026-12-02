@@ -21,7 +21,7 @@ Docentes: Mtro. Armando Román Gallardo Heredia (Ingeniería de Datos) · Mtro. 
 
 ## Arquitectura (medallion)
 ```
-extractores/  ->  data/bronce/  ->  pipeline/ (puerta de calidad)  ->  data/plata/  ->  data/oro/
+extractores/  ->  data/bronce/  ->  src/ (puerta de calidad)  ->  data/plata/  ->  data/oro/
                                               \-> data/cuarentena/ (rechazados con motivo)
 ```
 
@@ -67,7 +67,6 @@ La captura diaria recalcula la fiabilidad y sube un respaldo verificado de Bronc
 docs/          fichas de entrega (E0..E4), relatorías, plan SQA, ética, auditorías
 calidad/       registros PSP de defectos y de tiempo (uno por integrante) y bitácora de captura
 extractores/   un módulo por fuente (base.py = extractor ético)
-pipeline/      bronce -> plata -> oro, puertas de calidad
 src/           implementación E1: limpieza, preprocesamiento, contratos Pandera, fiabilidad y respaldo
 data/          bronce, plata, oro, cuarentena
 laboratorio/   notebooks: series de tiempo, experimento, multivariado

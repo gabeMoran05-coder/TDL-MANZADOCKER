@@ -1,8 +1,15 @@
-# Tema fijo claro: los colores de la gráfica (azul #2a78d6, rejilla #e1e0d9)
-# están elegidos para fondo claro.
+# Tema fijo claro con la paleta del frontend de PortIQ (frontend/app/styles.css):
+# azul #2563eb, navy #0f172a, papel #f8fafc. Las gráficas usan los mismos tonos
+# (tablero/estilo.py) y están pensadas para fondo claro.
 [theme]
 base = "light"
-primaryColor = "#2a78d6"
+primaryColor = "#2563eb"
+backgroundColor = "#f8fafc"
+secondaryBackgroundColor = "#eaf0f8"
+textColor = "#0f172a"
+linkColor = "#1d4ed8"
+borderColor = "#dce4ee"
+baseRadius = "8px"
 
 [browser]
 gatherUsageStats = false

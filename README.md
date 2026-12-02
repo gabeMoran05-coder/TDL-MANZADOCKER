@@ -115,3 +115,43 @@ Se declara en cada relatoría: herramienta y para qué se usó.
 [Ficha de Ingeniería](docs/E3/ENTREGA.md) · [Datasheet DENUE](docs/E3/datasheet.md) · [Relatoría](docs/relatoria-E3.md). La ficha distingue los resultados medidos y los pendientes del paquete integrador.
 
 Ampliación E3: [análisis multivariado](docs/E3/multivariado.md) · [calidad y Sello TDL](docs/E3/calidad.md). La etiqueta `e3` conserva su versión original; el estado y los pendientes se describen en la ficha.
+
+
+## PortIQ - Inicio local de Fase 1
+
+Este avance incorpora una interfaz independiente Next.js y una API Django REST local para consultar el último TEU observado y calcular un escenario con la lógica existente. Incluye una base local de cuentas, membresías y servicios de prueba; no usar con datos empresariales sensibles ni desplegar. El observatorio Streamlit sigue disponible.
+
+```powershell
+# Desde la raíz, en dos terminales; Python 3.12+ y Node.js compatibles
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe backend/manage.py runserver 127.0.0.1:8000
+# Segunda terminal
+npm ci --prefix frontend
+npm run dev --prefix frontend
+```
+
+Abrir la URL local que imprima Next. La API debe estar activa en el puerto 8000. Pruebas: `python backend/manage.py test api`, `python -m pytest -q` y `npm run build --prefix frontend`. [Auditoría](AUDIT.md), [arquitectura](ARCHITECTURE.md), [backlog](BACKLOG.md), [API local](API.md) y [seguridad](SECURITY.md).
+
+## Preparar una empresa de prueba local
+
+La función **Mi operación** registra servicios de prueba en SQLite en esta computadora. No ingresar datos sensibles: faltan HTTPS, protección contra fuerza bruta, auditoría y otras medidas para producción. Antes de iniciar el backend por primera vez, desde la raíz:
+
+```powershell
+.\.venv\Scripts\python.exe backend/manage.py migrate
+.\.venv\Scripts\python.exe backend/manage.py createsuperuser
+.\.venv\Scripts\python.exe backend/manage.py crear_empresa_local --usuario TU_USUARIO --empresa "Empresa de prueba"
+```
+
+`createsuperuser` solicita la contraseña de forma interactiva; no la escribas en el comando ni la guardes en el repositorio. Después inicia ambos servidores como se indica arriba y abre `/operacion/`. El comando crea una empresa por ejecución; solo úsalo cuando desees una nueva. Las membresías se administran actualmente por consola, no por la interfaz. Pruebas: `python backend/manage.py test api`.
+
+El comparador Streamlit admite ubicaciones libres mediante HeiGIT/openrouteservice con clave de servidor y confirmación antes de enviar búsquedas o coordenadas. [Configuración, privacidad y limitaciones](docs/E2/mapa-costos.md#ubicaciones-libres-y-estimación-vial-desarrollo-local). Sin clave, permanece disponible la captura manual de kilómetros.
+
+## Recorridos y cotizaciones de prueba
+
+Inicia sesión en [Mi operación](http://127.0.0.1:3001/operacion/) y abre `/cotizaciones/`. Permite guardar ubicaciones y registrar, editar, duplicar y exportar cotizaciones de la empresa; por ahora captura manualmente la información de la ruta consultada en Streamlit. La interfaz es de desarrollo local y admite solo datos de prueba. [Proveedores, límites y privacidad](docs/E2/mapa-costos.md#ruta-de-camión-y-cotizaciones-locales--26112026); [protocolo de validación con transportista](docs/E2/validacion-ruta.md).
+
+### Prueba aislada de transferencia
+
+El comparador autenticado está en `/cotizaciones/`; no importa automáticamente rutas desde el Streamlit separado. Para probar migraciones sin tocar `backend/portiq-local.sqlite3`, primero prepara una copia SQLite con la API de respaldo de SQLite y apunta a ella mediante `PORTIQ_SQLITE_PATH`. Ejecuta las migraciones solo en la copia. Para conectar el frontend de prueba a una API local distinta usa `PORTIQ_LOCAL_BACKEND` con URL `http://127.0.0.1:PUERTO` y `PORTIQ_PRUEBA=1`; estos valores no habilitan despliegue externo. Crea usuarios de prueba con `createsuperuser` en la base aislada y asígnalos con `crear_empresa_local`.
+
+El proceso Django que hace la consulta debe recibir la clave de HeiGIT en `HEIGIT_API_KEY`; para camión necesita un token OAuth HERE diferente en `HERE_ACCESS_TOKEN`. No pegues claves en el repositorio ni en la URL. Solicitudes a proveedores requieren confirmación y membresía de editor o administrador. El entorno solo admite datos de prueba y no está preparado para producción.

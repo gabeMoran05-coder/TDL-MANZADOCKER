@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import altair as alt
@@ -22,6 +23,12 @@ import pydeck as pdk
 import streamlit as st
 
 RAIZ = Path(__file__).resolve().parents[1]
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+
+from tablero import estilo  # noqa: E402  (requiere RAIZ en sys.path)
+from tablero.estilo import tarjeta  # noqa: E402
+
 PRONOSTICO = RAIZ / "data/oro/pronostico_teu.csv"
 PRONOSTICO_EJEMPLO = RAIZ / "tablero/datos_ejemplo/pronostico_teu.csv"
 ORO = RAIZ / "data/oro/mensual_integrado.csv"
@@ -39,14 +46,21 @@ def mostrar_negocio() -> None:
         sys.path.insert(0, str(RAIZ))
     from src.negocio import escenario
 
-    st.subheader("¿Cuánto deja la operación de tu transportista?")
-    st.write("Para transportistas que retiran contenedores de importación en Manzanillo. "
-             "Planea capacidad y compara costos mensuales con tus propios datos agregados.")
-    st.caption("Escenario de planeación. El volumen del puerto no equivale a tus viajes; "
-               "el pronóstico mensual no predice citas ni horas de espera.")
+    intro, formulario = st.columns([4, 6], gap="large")
+    with intro.container(key="intro_negocio"):
+        st.subheader("¿Cuánto deja la operación de tu transportista?")
+        st.write("Para transportistas que retiran contenedores de importación en Manzanillo. "
+                 "Planea capacidad y compara costos mensuales con tus propios datos agregados.")
+        st.caption("Escenario de planeación. El volumen del puerto no equivale a tus viajes; "
+                   "el pronóstico mensual no predice citas ni horas de espera.")
+    with formulario, tarjeta("negocio"):
+        _formulario_negocio(escenario)
+
+
+def _formulario_negocio(escenario) -> None:
     if st.session_state.pop("aviso_costo_ruta", False):
         st.success("Costo variable actualizado desde el comparador del mapa.")
-    with st.expander("Calcular capacidad, costo de esperas y resultado operativo"):
+    with st.expander("Calcular capacidad, costo de esperas y resultado operativo", expanded=True):
         a, b = st.columns(2)
         solicitados = a.number_input("Servicios solicitados en el mes", min_value=0, value=None, key="negocio_solicitados")
         capacidad = b.number_input("Capacidad mensual en servicios", min_value=0, value=None, key="negocio_capacidad")
@@ -109,8 +123,8 @@ def mostrar_pca() -> None:
 
 TRAFICOS_TERMINAL = {"teu_importacion": "Importación", "teu_exportacion": "Exportación",
                      "teu_transbordo": "Transbordo"}
-# Importación resalta (es el tráfico del cliente); los otros dos en grises con contraste >= 3:1
-COLORES_TRAFICO = {"Importación": "#2a78d6", "Exportación": "#8f8d85", "Transbordo": "#4f4d48"}
+# Importación resalta (es el tráfico del cliente); los otros dos en grises pizarra con contraste >= 3:1
+COLORES_TRAFICO = {"Importación": estilo.AZUL, "Exportación": "#7b8aa0", "Transbordo": "#334155"}
 
 
 def perfil_terminales(datos: pd.DataFrame) -> pd.DataFrame:
@@ -149,10 +163,11 @@ def mostrar_manova() -> None:
                           .sort_values("pct", ascending=False).terminal.tolist())
         grafica = alt.Chart(perfil).mark_bar(size=26).encode(
             y=alt.Y("terminal:N", title=None, sort=orden_terminal,
-                    axis=alt.Axis(labelColor="#4a4945", labelFontSize=13, ticks=False, domain=False,
+                    axis=alt.Axis(labelColor=estilo.NAVY, labelFontSize=13, ticks=False, domain=False,
                                   labelOverlap=False)),
             x=alt.X("pct:Q", stack="normalize", title=None,
-                    axis=alt.Axis(format="%", gridColor="#e1e0d9", labelColor="#898781", tickCount=5)),
+                    axis=alt.Axis(format="%", gridColor=estilo.REJILLA, labelColor=estilo.TENUE,
+                                  tickCount=5)),
             color=alt.Color("trafico:N", title=None,
                             scale=alt.Scale(domain=list(TRAFICOS_TERMINAL.values()),
                                             range=list(COLORES_TRAFICO.values())),
@@ -202,7 +217,7 @@ def mostrar_geografia() -> None:
         agregado = [{
             "coordenadas": [[c.oeste, c.sur], [c.este, c.sur], [c.este, c.norte], [c.oeste, c.norte]],
             # un solo tono, más opaco donde hay más establecimientos
-            "color": [42, 120, 214, int(40 + 160 * c.total / maximo)],
+            "color": [37, 99, 235, int(40 + 160 * c.total / maximo)],
             "nombre": "Celda de ~1 km (agregado DENUE)",
             "tipo": f"{int(c.total)} establecimientos logísticos", "id_denue": "agregado",
             "lat": c.lat, "lon": c.lon,
@@ -246,7 +261,8 @@ def mostrar_geografia() -> None:
         st.download_button("Descargar contexto geográfico (INEGI)", ruta.read_bytes(),
                            file_name=ruta.name, mime="text/csv")
 
-AZUL = "#2a78d6"  # un solo tono: real y pronóstico son la misma magnitud
+AZUL = estilo.AZUL  # un solo tono: real y pronóstico son la misma magnitud
+TENUE = estilo.TENUE
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
 MOTIVOS = {
@@ -257,7 +273,7 @@ MOTIVOS = {
 }
 
 st.set_page_config(page_title="Observatorio del Puerto de Manzanillo",
-                   page_icon="⚓", layout="centered")
+                   page_icon="⚓", layout="wide")
 
 
 def mes_texto(fecha: pd.Timestamp) -> str:
@@ -299,10 +315,10 @@ def grafica(datos: pd.DataFrame) -> alt.LayerChart:
     lineas = pd.concat([hist.assign(serie="Real"), puente.assign(serie="Pronóstico")])
 
     x = alt.X("fecha:T", title=None,
-              axis=alt.Axis(format="%Y", tickCount="year", grid=False, labelColor="#898781"))
+              axis=alt.Axis(format="%Y", tickCount="year", grid=False, labelColor=TENUE))
     y = alt.Y("valor:Q", title=None, scale=alt.Scale(zero=False),
-              axis=alt.Axis(format=",.0f", gridColor="#e1e0d9", gridOpacity=0.6,
-                            labelColor="#898781", tickCount=5))
+              axis=alt.Axis(format=",.0f", gridColor=estilo.REJILLA, gridOpacity=0.8,
+                            labelColor=TENUE, tickCount=5))
     info = [alt.Tooltip("mes:N", title="Mes"),
             alt.Tooltip("valor:Q", title="TEU", format=",.0f"),
             alt.Tooltip("li_95:Q", title="Mínimo probable (95%)", format=",.0f"),
@@ -316,12 +332,12 @@ def grafica(datos: pd.DataFrame) -> alt.LayerChart:
             "serie:N", title=None,
             scale=alt.Scale(domain=["Real", "Pronóstico"], range=[[1, 0], [6, 4]]),
             legend=alt.Legend(orient="top", direction="horizontal", symbolStrokeColor=AZUL,
-                              symbolStrokeWidth=2, labelColor="#898781", symbolSize=300)))
+                              symbolStrokeWidth=2, labelColor=TENUE, symbolSize=300)))
     puntos = alt.Chart(pron).mark_point(color=AZUL, filled=True, size=70).encode(x=x, y=y)
 
     # capa de lectura: línea vertical y punto en el mes más cercano al cursor
     cerca = alt.selection_point(nearest=True, on="pointerover", fields=["fecha"], empty=False)
-    lector = alt.Chart(datos).mark_rule(color="#898781", strokeWidth=1).encode(
+    lector = alt.Chart(datos).mark_rule(color=TENUE, strokeWidth=1).encode(
         x="fecha:T",
         opacity=alt.condition(cerca, alt.value(0.6), alt.value(0)),
         tooltip=info,
@@ -346,13 +362,22 @@ def main() -> None:
     ultimo = hist.iloc[-1]
     siguiente = pron.iloc[0]
 
-    st.title("Observatorio del Puerto de Manzanillo")
-    st.caption(
-        f"Contenedores movidos cada mes, medidos en TEU (un TEU = un contenedor de 20 pies). "
-        f"Último mes publicado por ASIPONA: **{ultimo['mes']}**."
-    )
+    resumen = cargar_json(RESUMEN, firma(RESUMEN))
+    fiab = cargar_json(FIABILIDAD, firma(FIABILIDAD))
 
-    mostrar_negocio()
+    # --- Portada: misma composición que el inicio de PortIQ ---------------------------------
+    estilo.aplicar()
+    estilo.barra_superior(REPO)
+    estilo.hero(float(ultimo["valor"]), ultimo["mes"],
+                list(zip(hist["mes"].tail(8), hist["valor"].tail(8).astype(float))))
+    puntos = [("Pronóstico", f"{siguiente['mes'].capitalize()}: alrededor de "
+                             f"{miles(siguiente['valor'])} TEU.")]
+    if resumen:
+        a = resumen["asipona"]
+        puntos.append(("Calidad", f"{a['aceptados']} de {a['entrada']} registros del puerto "
+                                  "aceptados."))
+    puntos.append(("Procedencia", "Fuentes públicas: ASIPONA, Banxico e INEGI."))
+    estilo.banda(puntos)
 
     if es_ejemplo:
         st.warning(
@@ -363,80 +388,99 @@ def main() -> None:
         )
 
     # --- La respuesta primero -------------------------------------------------------------
-    st.subheader(f"¿Cuántos contenedores en {siguiente['mes']}?")
-    col1, col2 = st.columns(2)
-    col1.metric("Pronóstico", f"{miles(siguiente['valor'])} TEU")
-    col2.metric("Rango probable (95%)",
-                f"{miles(siguiente['li_95'])} – {miles(siguiente['ls_95'])}")
-    st.markdown(
-        f"> En {siguiente['mes']} esperamos alrededor de **{miles(siguiente['valor'])} TEU**. "
-        f"Si el puerto mantiene el comportamiento de los meses anteriores, lo más probable "
-        f"es que el movimiento real quede entre **{miles(siguiente['li_95'])}** y "
-        f"**{miles(siguiente['ls_95'])}** (rango del 95% según el modelo; no es una "
-        f"garantía). Úsalo para planear flota y contratos del mes; no reemplaza el aviso de "
-        f"tu cliente para la operación de cada día."
-    )
+    estilo.seccion("pronostico", "Pronóstico del puerto", "El próximo mes,", "con su rango probable.")
+    izquierda, derecha = st.columns([5, 7], gap="large")
+    with izquierda, tarjeta("respuesta"):
+        st.subheader(f"¿Cuántos contenedores en {siguiente['mes']}?")
+        col1, col2 = st.columns(2)
+        col1.metric("Pronóstico", f"{miles(siguiente['valor'])} TEU")
+        col2.metric("Rango probable (95%)",
+                    f"{miles(siguiente['li_95'])} – {miles(siguiente['ls_95'])}")
+        st.markdown(
+            f"> En {siguiente['mes']} esperamos alrededor de **{miles(siguiente['valor'])} TEU**. "
+            f"Si el puerto mantiene el comportamiento de los meses anteriores, lo más probable "
+            f"es que el movimiento real quede entre **{miles(siguiente['li_95'])}** y "
+            f"**{miles(siguiente['ls_95'])}** (rango del 95% según el modelo; no es una "
+            f"garantía). Úsalo para planear flota y contratos del mes; no reemplaza el aviso de "
+            f"tu cliente para la operación de cada día."
+        )
 
     # --- La evidencia -----------------------------------------------------------------------
-    st.subheader("TEU por mes: real y pronóstico")
-    st.altair_chart(grafica(datos), width="stretch")
-    st.caption(
-        f"Línea sólida: TEU reales desde {hist['mes'].iloc[0]}. Línea punteada: pronóstico de "
-        f"los próximos {len(pron)} meses; la franja sombreada es el rango probable al 95%. "
-        f"Modelo: {siguiente['modelo']}."
-    )
-    with st.expander("Ver los datos en tabla"):
-        def celda(n) -> str:
-            return "—" if pd.isna(n) or n == "" else miles(float(n))
+    with derecha, tarjeta("evidencia"):
+        st.subheader("TEU por mes: real y pronóstico")
+        st.altair_chart(grafica(datos), width="stretch")
+        st.caption(
+            f"Línea sólida: TEU reales desde {hist['mes'].iloc[0]}. Línea punteada: pronóstico de "
+            f"los próximos {len(pron)} meses; la franja sombreada es el rango probable al 95%. "
+            f"Modelo: {siguiente['modelo']}."
+        )
+        with st.expander("Ver los datos en tabla"):
+            def celda(n) -> str:
+                return "—" if pd.isna(n) or n == "" else miles(float(n))
 
-        tabla = pd.DataFrame({
-            "Mes": datos["mes"],
-            "Tipo": datos["tipo"].map({"historico": "Real", "pronostico": "Pronóstico"}),
-            "TEU": datos["valor"].map(celda),
-            "Mínimo probable (95%)": datos["li_95"].map(celda),
-            "Máximo probable (95%)": datos["ls_95"].map(celda),
-        })
-        st.dataframe(tabla.iloc[::-1], hide_index=True, width="stretch")
+            tabla = pd.DataFrame({
+                "Mes": datos["mes"],
+                "Tipo": datos["tipo"].map({"historico": "Real", "pronostico": "Pronóstico"}),
+                "TEU": datos["valor"].map(celda),
+                "Mínimo probable (95%)": datos["li_95"].map(celda),
+                "Máximo probable (95%)": datos["ls_95"].map(celda),
+            })
+            st.dataframe(tabla.iloc[::-1], hide_index=True, width="stretch")
 
-    mostrar_geografia()
-    mostrar_pca()
-    mostrar_manova()
+    # --- Planeación con datos propios ------------------------------------------------------
+    with st.container(key="simulador"):
+        estilo.seccion("operacion", "Herramienta de planeación")
+        mostrar_negocio()
+
+    estilo.seccion("entorno", "Entorno y recorridos", "Conoce el puerto.", "Planea tus rutas.")
+    with tarjeta("geografia"):
+        mostrar_geografia()
+
+    estilo.seccion("analisis", "Cómo se comporta el puerto", "Patrones del puerto,", "sin inventar causas.")
+    col_pca, col_manova = st.columns(2, gap="large")
+    with col_pca, tarjeta("pca"):
+        mostrar_pca()
+    with col_manova, tarjeta("manova"):
+        mostrar_manova()
 
     # --- La confianza -----------------------------------------------------------------------
-    st.subheader("¿Por qué confiar en estas cifras?")
-    resumen = cargar_json(RESUMEN, firma(RESUMEN))
-    fiab = cargar_json(FIABILIDAD, firma(FIABILIDAD))
-    c1, c2, c3 = st.columns(3)
-    if resumen:
-        a = resumen["asipona"]
-        c1.metric("Registros del puerto aceptados", f"{a['aceptados']} de {a['entrada']}")
-        c2.metric("Apartados en cuarentena", f"{a['rechazados']}")
-    if fiab and fiab["programadas"]["tasa_exito"] is not None:
-        cal = fiab["calendario"]
-        c3.metric("Días con captura exitosa",
-                  f"{cal['dias_con_exito']} de {cal['dias_periodo']}")
+    estilo.seccion("confianza", "Transparencia por diseño", "La fuente y los supuestos,",
+                   "siempre a la vista.")
+    with tarjeta("confianza"):
+        st.subheader("¿Por qué confiar en estas cifras?")
+        c1, c2, c3 = st.columns(3)
+        if resumen:
+            a = resumen["asipona"]
+            c1.metric("Registros del puerto aceptados", f"{a['aceptados']} de {a['entrada']}")
+            c2.metric("Apartados en cuarentena", f"{a['rechazados']}")
+        if fiab and fiab["programadas"]["tasa_exito"] is not None:
+            cal = fiab["calendario"]
+            c3.metric("Días con captura exitosa",
+                      f"{cal['dias_con_exito']} de {cal['dias_periodo']}")
 
-    if resumen and resumen.get("rechazos_por_motivo"):
-        # un registro puede tener varios motivos ("a; b"): se cuenta en cada uno
-        conteo: dict[str, int] = {}
-        for motivo, n in resumen["rechazos_por_motivo"].items():
-            for parte in motivo.split(";"):
-                conteo[parte.strip()] = conteo.get(parte.strip(), 0) + n
-        renglones = "\n".join(
-            f"- **{n}** · {MOTIVOS.get(m, m)}"
-            for m, n in sorted(conteo.items(), key=lambda par: -par[1]))
-        st.markdown("Cada dato pasa por una **puerta de calidad** automática. Lo que no cumple "
-                    "las reglas no se borra: se aparta con su motivo. Un registro puede tener "
-                    "más de un motivo.\n\n" + renglones)
+        if resumen and resumen.get("rechazos_por_motivo"):
+            # un registro puede tener varios motivos ("a; b"): se cuenta en cada uno
+            conteo: dict[str, int] = {}
+            for motivo, n in resumen["rechazos_por_motivo"].items():
+                for parte in motivo.split(";"):
+                    conteo[parte.strip()] = conteo.get(parte.strip(), 0) + n
+            renglones = "\n".join(
+                f"- **{n}** · {MOTIVOS.get(m, m)}"
+                for m, n in sorted(conteo.items(), key=lambda par: -par[1]))
+            st.markdown("Cada dato pasa por una **puerta de calidad** automática. Lo que no cumple "
+                        "las reglas no se borra: se aparta con su motivo. Un registro puede tener "
+                        "más de un motivo.\n\n" + renglones)
 
-    st.markdown(
-        "**Fuentes:** Estadística Mensual de "
-        "[ASIPONA Manzanillo](https://www.puertomanzanillo.com.mx/esps/0000209/estadisticas.html) "
-        "y tipo de cambio FIX del [Banco de México](https://www.banxico.org.mx/SieAPIRest/). "
-        f"Código, datos y metodología: [repositorio del proyecto]({REPO})."
-    )
-    st.caption("Proyecto Integrador Trusted Data Lab · TecNM, Instituto Tecnológico de Colima · "
-               "Sello TDL: en evaluación.")
+    with st.container(key="pie"):
+        estilo.pie_marca()
+        st.markdown(
+            "**Fuentes:** Estadística Mensual de "
+            "[ASIPONA Manzanillo](https://www.puertomanzanillo.com.mx/esps/0000209/estadisticas.html) "
+            "y tipo de cambio FIX del [Banco de México](https://www.banxico.org.mx/SieAPIRest/). "
+            f"Código, datos y metodología: [repositorio del proyecto]({REPO})."
+        )
+        st.caption("Proyecto Integrador Trusted Data Lab · TecNM, Instituto Tecnológico de Colima · "
+                   "Sello TDL: en evaluación.")
 
 
 if __name__ == "__main__":  # Streamlit corre el script como __main__; importarlo no lo ejecuta

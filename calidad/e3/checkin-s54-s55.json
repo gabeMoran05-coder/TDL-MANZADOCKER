@@ -1,0 +1,62 @@
+{
+  "fecha_ejecucion_local": "2026-12-01T21:41:58-06:00",
+  "base_git": "7e5a8ae063d2201263bc6606afcc18edd6d62b98",
+  "entorno": "copia aislada; procesamiento sin red de Bronce existente",
+  "comandos": {
+    "python -m src.e2": "salida 0",
+    "python -m src.linaje validar": "salida 0",
+    "python -m pytest -q": "109 aprobadas"
+  },
+  "e1": {
+    "estado": "ok",
+    "asipona": {
+      "aceptados": 626,
+      "entrada": 648,
+      "imputados": 8,
+      "rechazados": 22
+    },
+    "banxico": {
+      "aceptados": 1487,
+      "entrada": 1487,
+      "imputados": 0,
+      "rechazados": 0
+    }
+  },
+  "geoespacial": {
+    "estado": "ok",
+    "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+    "agregado": {
+      "celdas_publicadas": 29,
+      "celdas_rechazadas": 0,
+      "establecimientos_en_celdas": 612,
+      "celdas_suprimidas": 17,
+      "establecimientos_suprimidos": 23,
+      "total_establecimientos": 635,
+      "k_minimo": 3,
+      "paso_grados": 0.01,
+      "por_zona_estudio": {
+        "fuera del área de estudio": 3,
+        "noreste": 382,
+        "noroeste": 151,
+        "sureste": 15,
+        "suroeste": 61
+      }
+    },
+    "sha256_bronce": "029e71ce99079beec99dd8aba721d85837707b88f72ad0c2f89bac4679878fbd",
+    "fecha_captura_utc": "2026-11-28T21:35:03Z",
+    "entrada": 29,
+    "aceptados": 29,
+    "rechazados": 0,
+    "crs": "EPSG:4326",
+    "union": "geopandas.sjoin, intersects, celdas de estudio"
+  },
+  "linaje": {
+    "estado": "ok",
+    "archivos_oro": 8,
+    "registros_oro": 576,
+    "registros_con_linaje": 576,
+    "cobertura_pct": 100,
+    "registros_bronce_referenciados": 2142
+  },
+  "sha256_csv_denue": "e551b323d049b00f47e94b66bf3d39e426db5d1516fcee80d7cce32bd1ef74a2"
+}

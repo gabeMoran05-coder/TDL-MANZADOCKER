@@ -3,7 +3,7 @@
 ## Recorrido principal
 
 1. Abrir el [tablero público](https://tdl-manzadocker.streamlit.app/) y mostrar una métrica observada, su fuente y fecha; distinguir el pronóstico de un dato observado y la simulación del transportista de una medición real.
-2. Mostrar el [datasheet DENUE](datasheet.md), su [CSV](../../data/oro/denue_celdas.csv), [condiciones abiertas](../../data/oro/LICENCIA_DENUE.md) y el [linaje](../../calidad/e2/linaje.json). Explicar que la salida de 29 celdas contiene 612 establecimientos y suprime 23 en 17 celdas; no mide viajes ni clientes.
+2. Mostrar el [datasheet DENUE](datasheet.md), su [CSV](../../data/oro/denue_celdas.csv), [condiciones abiertas](licencia-dataset-denue.md) y el [linaje](../../calidad/e2/linaje.json). Explicar que la salida de 29 celdas contiene 612 establecimientos y suprime 23 en 17 celdas; no mide viajes ni clientes.
 3. Explicar [captura](../../extractores/run_captura.py), [limpieza](../../src/limpieza.py), [puerta de calidad](../../src/calidad.py), [proceso geoespacial](../../src/geoespacial.py) y [pipeline](../../src/e2.py). Bronce conserva capturas y metadatos sanitizados; Plata normaliza y valida; Oro publica agregados con linaje. Los rechazos se documentan en cuarentena.
 4. Mostrar la [ejecución programada exitosa](https://github.com/gabeMoran05-coder/TDL-MANZADOCKER/actions/runs/46575783667) y la [comparación medida](ENTREGA.md). No confundir la corrección simulada de 429 con fallas reales en producción.
 

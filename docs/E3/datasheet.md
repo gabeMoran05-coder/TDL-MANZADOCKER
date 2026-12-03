@@ -16,7 +16,7 @@ El equipo Emilio Rodrigo Ayala Reynoso y Karol Gabriel Morán Aréchiga elaboró
 
 El agregado publicado no incorpora nombres, teléfonos, correos, identificadores ni coordenadas individuales de personas o establecimientos. Antes de guardar Bronce se excluye el detalle individual y se agregan las observaciones en celdas; se suprimen celdas con menos de tres establecimientos y el desglose por actividad. La salida aplica exclusión, agregación y supresión, no enmascaramiento de campos. Estas medidas reducen el riesgo, pero no garantizan anonimato; el historial Git puede conservar versiones con más detalle. El conjunto no es un padrón de clientes.
 
-Las condiciones abiertas aplicables a este derivado se describen junto a los datos en [LICENCIA_DENUE.md](../../data/oro/LICENCIA_DENUE.md); los términos no se extienden a ASIPONA ni Banxico. Ver [estructura y limitaciones por fuente](fuentes-limitaciones.md) y [evidencia histórica de robots y fuentes](../../calidad/e2/fuentes_web.json). Las comprobaciones previas no garantizan disponibilidad ni vigencia futura.
+Las condiciones abiertas aplicables a este derivado se describen en [licencia-dataset-denue.md](licencia-dataset-denue.md); los términos no se extienden a ASIPONA ni Banxico. Ver [estructura y limitaciones por fuente](fuentes-limitaciones.md) y [evidencia histórica de robots y fuentes](../../calidad/e2/fuentes_web.json). Las comprobaciones previas no garantizan disponibilidad ni vigencia futura.
 
 ## Composición y diccionario
 

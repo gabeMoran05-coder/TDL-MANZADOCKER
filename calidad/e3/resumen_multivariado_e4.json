@@ -1,0 +1,103 @@
+{
+  "fuente": "data/plata/asipona_mensual.csv",
+  "sha256_entrada": "03c6d2266b809ac0fcd1e049e878b47e9b678698dfc8904dbadd6d741e8bb408",
+  "n": 34,
+  "variables": [
+    "teu_total",
+    "ton_contenerizada",
+    "buques_contenerizada",
+    "teu_importacion",
+    "teu_exportacion"
+  ],
+  "media": {
+    "teu_total": 332392.9117647059,
+    "ton_contenerizada": 1908002.9705882352,
+    "buques_contenerizada": 95.97058823529412,
+    "teu_importacion": 143169.85294117648,
+    "teu_exportacion": 140124.67647058822
+  },
+  "covarianza": {
+    "teu_total": {
+      "teu_total": 439845617.2344028,
+      "ton_contenerizada": 1738124878.0276294,
+      "buques_contenerizada": 102446.75490196,
+      "teu_importacion": 125809067.04723708,
+      "teu_exportacion": 245682938.54634577
+    },
+    "ton_contenerizada": {
+      "teu_total": 1738124878.0276294,
+      "ton_contenerizada": 15539735173.9082,
+      "buques_contenerizada": 412481.63547237,
+      "teu_importacion": 752308423.7228165,
+      "teu_exportacion": 623962195.8992869
+    },
+    "buques_contenerizada": {
+      "teu_total": 102446.75490196,
+      "ton_contenerizada": 412481.63547237,
+      "buques_contenerizada": 42.02941176,
+      "teu_importacion": 31889.81372549,
+      "teu_exportacion": 58298.89928699
+    },
+    "teu_importacion": {
+      "teu_total": 125809067.04723708,
+      "ton_contenerizada": 752308423.7228165,
+      "buques_contenerizada": 31889.81372549,
+      "teu_importacion": 84066829.46256685,
+      "teu_exportacion": 36645476.8600713
+    },
+    "teu_exportacion": {
+      "teu_total": 245682938.54634577,
+      "ton_contenerizada": 623962195.8992869,
+      "buques_contenerizada": 58298.89928699,
+      "teu_importacion": 36645476.8600713,
+      "teu_exportacion": 179859426.3467023
+    }
+  },
+  "valores_propios": [
+    3.42428907913896,
+    0.8740950219962328,
+    0.37460902993802386,
+    0.2985923012222009,
+    0.0284145677045805
+  ],
+  "vectores_propios": [
+    [
+      0.5198311866258989,
+      0.16548321876012448,
+      0.15427883864682346,
+      -0.28882541323150335,
+      0.7714718156467787
+    ],
+    [
+      0.4151071244623289,
+      -0.49070907193582297,
+      0.6253866725537415,
+      0.41882657464434414,
+      -0.14271121926584684
+    ],
+    [
+      0.45726749997643545,
+      0.19700657810560523,
+      -0.5794312184502712,
+      0.6452166122336811,
+      0.007058897318028029
+    ],
+    [
+      0.40676143336707776,
+      -0.5700507502459773,
+      -0.4373624624042087,
+      -0.504217969657351,
+      -0.2531118211848372
+    ],
+    [
+      0.42768350730673177,
+      0.6066716256392669,
+      0.24096283801222998,
+      -0.2657516574090314,
+      -0.5659941020041346
+    ]
+  ],
+  "distancia_mahalanobis_cuadrada_maxima": 10.00912671873126,
+  "fecha_maxima": "2025-06-01",
+  "convencion": "Covarianza con divisor n para Mahalanobis, igual a Mardia en analisis_e3."
+}

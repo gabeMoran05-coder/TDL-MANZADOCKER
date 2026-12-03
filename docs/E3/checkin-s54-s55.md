@@ -25,7 +25,7 @@ En la bitácora, DENUE falló el 26 y 27/11; hubo una captura nueva exitosa el 2
 
 [Acción de captura y pipeline exitosa](https://github.com/gabeMoran05-coder/TDL-MANZADOCKER/actions/runs/46575783667): el job y sus pasos de captura, limpieza y validación figuran como exitosos. La acción inició el 30/11 en horario de México (1/12 UTC). La ejecución local del 1/12 en copia aislada procesó los Bronce disponibles sin red: 29 celdas DENUE aceptadas y linaje de 576/576 registros Oro; 22 registros ASIPONA enviados a cuarentena por reglas de periodo. [Evidencia local](../../calidad/e3/checkin-s54-s55.json) · [Plan B y defensa](plan-demo.md). El resultado local no equivale a una captura nueva.
 
-## 4. Pre-auditoría cruzada en clase
+## 4. Auditoría cruzada y observaciones de clase
 
 El equipo de José Miguel Castellanos y Leonardo Rodríguez García auditó E1; el informe se recibió el 29/11 y registra 14 hallazgos, ninguno crítico. Sus estados y evidencias se detallan en [calidad E3](calidad.md) y el [reporte recibido](auditoria/reporte-auditoria-cruzada-e1.pdf). Quedan acciones abiertas; no se afirma su cierre completo.
 

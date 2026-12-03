@@ -18,7 +18,7 @@ Corte: 1 de diciembre de 2026. Cada fuente aporta una dimensión distinta; ningu
 
 **Justificación:** contexto territorial de autotransporte, servicios relacionados y almacenamiento. **Origen:** descarga masiva DENUE Colima, municipio 007 y SCIAN 484, 488 y 493. **Estructura publicada:** `celda`, `registro_bronce`, `sur`, `oeste`, `norte`, `este`, `lat`, `lon`, `total`, `zona_estudio`, `paso_grados`, `k_minimo`, `url_origen`, `fecha_captura_utc`, `archivo_bronce`. Los límites y coordenadas son de la celda, no de un establecimiento.
 
-**Transformaciones:** procesar ZIP/CSV en memoria, agregar antes de persistir, suprimir celdas de menos de tres y eliminar el desglose por actividad. Bronce conserva el agregado; Plata valida y asigna zona; Oro publica CSV y GeoJSON. [Datasheet y diccionario](datasheet.md) · [Condiciones de libre uso](../../data/oro/LICENCIA_DENUE.md).
+**Transformaciones:** procesar ZIP/CSV en memoria, agregar antes de persistir, suprimir celdas de menos de tres y eliminar el desglose por actividad. Bronce conserva el agregado; Plata valida y asigna zona; Oro publica CSV y GeoJSON. [Datasheet y diccionario](datasheet.md) · [Condiciones de libre uso](licencia-dataset-denue.md).
 
 **Límites:** captura de 28/11/2026, sin actualización garantizada hoy. El caché se reutiliza hasta siete días, con pausas y reintentos; el cambio de encabezados causó fallas el 26–27/11. La revisión histórica de robots no equivale a permiso perpetuo. El agregado no publica PII directa; exclusión, agregación y supresión reducen riesgos, pero no garantizan anonimato ni eliminan el historial Git. Las celdas omitidas subrepresentan zonas dispersas. No permite inferir flota, empleos ni demanda.
 

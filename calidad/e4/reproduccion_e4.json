@@ -1,0 +1,44 @@
+{
+  "fecha_utc": "2026-12-03T21:08:45Z",
+  "ejecuto": "Emilio Ayala (con Claude Code), en su propio equipo; no es un tercero externo",
+  "repositorio": "https://github.com/gabeMoran05-coder/TDL-MANZADOCKER",
+  "commit": "b4fdb30fdd375c508cdc28abcc5b116646d1a6e7",
+  "entorno": {
+    "sistema": "Windows 11",
+    "python": "3.14.7",
+    "procedimiento": "git clone nuevo + python -m venv nuevo + pip install -r requirements.txt (sin cache del proyecto ni archivos locales)",
+    "nota_versiones": "requirements.txt no fija versiones exactas (hallazgo H12): se instaló matplotlib 3.11.2, y la figura versionada se generó con 3.11.1"
+  },
+  "pasos": [
+    {"comando": "ruff check .", "resultado": "sin errores"},
+    {"comando": "python -m pytest -q --cov=src", "resultado": "132 aprobadas, 0 fallidas, 150 s; cobertura de src 93.22 % (umbral del CI 90 %, umbral E4 60 %)"},
+    {"comando": "python -m src.e2", "resultado": "Bronce -> Plata -> Oro sin red; 576 registros Oro con linaje (100 %), 2,144 registros Bronce referenciados"},
+    {"comando": "python -m src.linaje validar", "resultado": "ok, cobertura 100 %"},
+    {"comando": "python -m scripts.analisis_e3", "resultado": "ok"},
+    {"comando": "python -m scripts.manova_e3", "resultado": "ok; Mardia p = 0.243 y 0.9677, Box M p = 0.2231 (iguales a los versionados)"},
+    {"comando": "python -m scripts.resumen_multivariado_e4", "resultado": "ok"}
+  ],
+  "comparacion_con_lo_versionado": {
+    "identicos_byte_a_byte": [
+      "data/oro/mensual_integrado.csv",
+      "data/oro/terminales_mes.csv",
+      "data/oro/pronostico_teu.csv",
+      "data/oro/denue_celdas.csv",
+      "calidad/e3/pca.json",
+      "calidad/e3/pca_puntos.csv",
+      "calidad/e3/manova.json",
+      "calidad/e3/resumen_multivariado_e4.json"
+    ],
+    "mismo_contenido_con_otra_forma": [
+      {"archivo": "data/oro/parametros_transformacion.json", "diferencia": "solo fines de linea (CRLF en Windows frente a LF versionado); sin cambios al ignorarlos. Por eso cambia su SHA-256 en calidad/e2/linaje.json"},
+      {"archivo": "calidad/e3/pca_diagnosticos.png", "diferencia": "pixeles identicos; solo cambia el metadato con la version de matplotlib (3.11.2 frente a 3.11.1)"}
+    ],
+    "cambian_por_diseno": [
+      "calidad/bitacora_pipeline.csv (agrega la corrida)",
+      "calidad/e2/linaje.json (fecha de generacion y el hash anterior)",
+      "calidad/e2/validacion_linaje.json, calidad/e2/geoespacial.json, calidad/e1/resumen.json y cuarentenas (solo fines de linea o fecha de la corrida)"
+    ]
+  },
+  "conclusion": "Los productos Oro y los resultados estadisticos se reprodujeron igual. Las unicas diferencias son fechas de corrida, fines de linea de Windows y el metadato de version de una figura.",
+  "limites": "La ejecuto un integrante del equipo, no un tercero externo. No se probo Linux ni macOS en esta corrida (el CI usa Ubuntu con Python 3.12 en cada push)."
+}

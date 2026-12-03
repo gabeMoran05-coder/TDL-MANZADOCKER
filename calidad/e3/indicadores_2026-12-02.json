@@ -1,0 +1,31 @@
+{
+  "ventana_utc": [
+    "2026-11-19",
+    "2026-12-02"
+  ],
+  "dias_exitosos": 10,
+  "dias": 14,
+  "dias_sin_exito": [
+    "2026-11-23",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-30"
+  ],
+  "completitud_no_nulos": {
+    "mensual_integrado.csv": {
+      "presentes": 2100,
+      "celdas": 2100,
+      "proporcion": 1.0
+    },
+    "terminales_mes.csv": {
+      "presentes": 4480,
+      "celdas": 4480,
+      "proporcion": 1.0
+    },
+    "denue_celdas.csv": {
+      "presentes": 435,
+      "celdas": 435,
+      "proporcion": 1.0
+    }
+  }
+}

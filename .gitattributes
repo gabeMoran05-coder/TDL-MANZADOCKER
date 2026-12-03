@@ -13,6 +13,7 @@ calidad/bitacora_pipeline.csv text eol=lf
 docs/E1/** text eol=lf
 docs/relatoria-E1.md text eol=lf
 docs/E1/figuras/*.png binary
+*.pdf binary
 
 # Los hashes de linaje deben sobrevivir a un checkout en Windows o Linux.
 extractores/*.py text eol=lf

@@ -9,3 +9,9 @@ fecha,inicio,fin,interrupcion_min,fase,actividad
 2026-11-17,,,,pruebas,E2 - Validacion asistida de Gabriel: 71 pruebas; cobertura 95.48 por ciento; Ruff y pip-audit; hashes sobre checkout nuevo; CI de GitHub aprobada. Evidencia: calidad/e2 en tag e2 y Actions 44185858466. Tiempo de ejecucion automatica no se contabiliza como horas humanas; horario no registrado.
 2026-11-17,,,,documentacion,Actualizar con Codex las bitacoras personales de Gabriel y preparar pendientes verificables para Emilio. Se conservan vacios los horarios e interrupciones no medidos; no se atribuye trabajo de Emilio a Gabriel. Evidencia: docs/E2/PROMPT-PARA-EMILIO.md. Horario humano no registrado.
 2026-11-17,,,,codigo,Ampliacion asistida por Codex solicitada por Gabriel: integrar cinco ubicaciones publicas DENUE al mapa; recorridos viales de referencia OSRM; comparacion de costos por destino y transferencia al escenario mensual sin duplicar esperas. Evidencia: docs/E2/mapa-costos.md y rama codex/mapa-costos. Horarios e interrupciones humanos no medidos.
+2026-11-25,,,,codigo,"E3 · Normalización de Banxico, medición comparativa y ficha del agregado DENUE. Evidencia: 9567583."
+2026-11-25,,,,analisis,"E3 · PCA mensual, diagnósticos e integración de resultados en el tablero. Evidencia: 1983b4e."
+2026-11-26,,,,pruebas,E3 · Ensayo controlado de captura ante respuestas HTTP y prueba del manejo de saturación. Evidencia: a500d43.
+2026-12-01,,,,documentacion,Check-in de E3 · Consolidación de evidencias por fuente y plan de demostración. Evidencia: 9963bf8.
+2026-12-03,,,,revision,Integración E3–E4 · Reubicación de las condiciones de uso DENUE y actualización del estado de auditoría en el check-in. Evidencia: 159df4c.
+2026-12-03,,,,documentacion,"E4 · Resumen multivariado reproducible, sección estadística y reporte de inteligencia para transportistas. Evidencia: 15dff13."

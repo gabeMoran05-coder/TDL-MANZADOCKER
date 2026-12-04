@@ -12,6 +12,11 @@
 - **Gabriel:** la sección de análisis estadístico.
 - **Emilio:** las secciones de ingeniería, calidad, reproducción y operación.
 
+**Contenido del PDF:**
+- **Parte I:** este reporte técnico.
+- **Parte II:** la [relatoría final](relatoria-final.md), con la reflexión de cada integrante.
+- **Parte III:** el [modelo de negocio y sostenibilidad](E4/modelo-negocio.md).
+
 ## Arquitectura
 
 El observatorio sigue una arquitectura *medallion* de tres capas, con una cuarentena para los registros rechazados:

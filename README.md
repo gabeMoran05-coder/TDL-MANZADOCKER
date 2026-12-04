@@ -123,7 +123,6 @@ Ampliación E3: [análisis multivariado](docs/E3/multivariado.md) · [calidad y 
 - [Reporte de inteligencia](docs/E4/reporte-inteligencia.pdf)
 - [Relatoría final](docs/relatoria-final.md)
 - [Modelo de negocio](docs/E4/modelo-negocio.md)
-- El video de 2 minutos
 
 
 ## PortIQ - Inicio local de Fase 1

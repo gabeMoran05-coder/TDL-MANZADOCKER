@@ -59,7 +59,7 @@ Entregamos la etiqueta `e3-revision-4`. [Relatoría E3](relatoria-E3.md).
 - **Integración del trabajo de Gabriel.** Sus cambios del 1/12 entraron con los PR #12 a #14: la sección estadística, el reporte de inteligencia y sus registros PSP.
 - **Cierre de Emilio:**
   - las secciones de ingeniería, calidad, reproducción y operación del [reporte técnico](reporte-final.md);
-  - el costo de operación del [modelo de negocio](E4/modelo-negocio.md);
+  - el [modelo de negocio](E4/modelo-negocio.md): costos con fuente, precio propuesto como hipótesis y punto de equilibrio;
   - una prueba de reproducción desde un clon limpio;
   - esta relatoría y la [ficha de entrega](E4/ENTREGA.md).
 
@@ -79,8 +79,34 @@ Las dos herramientas sirvieron para programar, probar, medir y redactar. Cada ci
 
 ## Reflexión de Emilio sobre las tres materias
 
-Pendiente: la escribe Emilio en primera persona.
+**Ingeniería de Datos.** Aprendí que un pipeline no está terminado cuando funciona una vez, sino cuando sigue funcionando aunque la fuente cambie. Tres de mis diez defectos registrados vinieron de fuentes que se comportaron distinto a lo esperado:
+- INEGI cortó una descarga a la mitad;
+- cambió sus encabezados a mayúsculas;
+- un `robots.txt` respondió con error 429, y mi extractor de E0 lo tomaba como permiso.
+
+Lo que me salvó cada vez fue guardar Bronce sin tocar: pude corregir el código y volver a procesar sin perder datos. También aprendí que minimizar datos no obliga a perder cobertura. Agregar DENUE por celda pasó de 2 a 632 establecimientos representados sin guardar ningún dato individual.
+
+**Análisis Estadístico.** Mi papel fue de ingeniería, pero aprendí a medir sin exagerar. Cuando optimizamos la normalización, comparé con la misma entrada y un proceso por versión. Así pude decir que el tiempo bajó 71 % y, también, que la memoria no bajó. En E1 vi que "100 % de disponibilidad" con 4 observaciones casi no dice nada. Y en la reproducción final entendí el valor de que el pipeline sea determinista: los resultados de Oro y de la MANOVA salieron idénticos byte por byte en un clon limpio.
+
+**Calidad en los Sistemas de Información.** La lección más fuerte fue mi defecto 8. Yo suprimía las categorías pequeñas de DENUE, pero publicaba el total de la celda, y el valor oculto se podía despejar restando. Mi propia prueba mostraba el caso y la di por buena. **Una prueba que pasa no significa que el requisito se cumpla.** Gabriel lo encontró al revisar mi trabajo, y eso me enseñó para qué sirve la revisión entre pares. El registro PSP también me mostró un patrón: dos de mis defectos (4 y 7) los introduje al corregir otros. Y el plan SQA que escribimos no sirvió de mucho mientras `main` no estuvo protegida; los dos nos lo saltamos.
+
+**Qué haría distinto.**
+- Proteger `main` desde el primer día.
+- Poner una alerta cuando la captura diaria falle. Me enteré de las fallas del 26 y 27/11 al revisar la bitácora, y eso nos costó el Sello TDL.
+- Registrar mis tiempos con más constancia.
 
 ## Reflexión de Gabriel sobre las tres materias
 
-Pendiente: la escribe Gabriel en primera persona.
+**Ingeniería de Datos.** Aprendí que elegir una fuente también es una decisión ética. Overpass prohibía el acceso en su `robots.txt`, así que la cambiamos por la descarga oficial del DENUE. Después aparecieron problemas que no esperaba:
+- el CSV venía en otra codificación;
+- Git cambiaba los saltos de línea al clonar y eso rompía los hashes del linaje.
+
+Preservar los bytes exactos con `.gitattributes` fue lo que permitió comprobar el linaje en un clon nuevo. En E3 encontré que un `robots.txt` con error 429 se tomaba como permiso para descargar. Lo corregí y lo probé con 400 casos simulados: las decisiones incorrectas bajaron de 100 a 0.
+
+**Análisis Estadístico.** Comparé cuatro modelos de pronóstico y ganó SES por MAPE (6.48 %). Lo más importante que aprendí fue que no rechazar una prueba no demuestra el supuesto. Por eso el intervalo se presenta como nominal. En el PCA, un componente explicó 68.49 % de la variación de 34 meses, pero eso describe patrones, no causas. En la MANOVA por terminal, la dependencia entre años y un 2026 incompleto limitan cuánto se puede concluir. Traducir eso al reporte para transportistas, sin prometer más de lo que dicen los datos, fue más difícil que hacer el cálculo.
+
+**Calidad en los Sistemas de Información.** Revisar el trabajo de mi compañero sirvió: encontré que el agregado DENUE dejaba despejar categorías suprimidas en 11 celdas. También aprendí de mis errores de registro. No anoté mis horas en E1 ni en E3, y sin esos datos el PSP no permite estimar nada. En el check-in, además, dejé un documento que decía que faltaba la auditoría cuando ya había llegado; lo corregí y lo registré como defecto.
+
+**Qué haría distinto.**
+- Registrar el tiempo al momento, no después.
+- Revisar el estado de cada documento contra la evidencia antes de entregar.

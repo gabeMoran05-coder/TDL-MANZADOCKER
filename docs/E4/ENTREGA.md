@@ -17,8 +17,7 @@
 | Reporte técnico final | [reporte-final.pdf](../reporte-final.pdf) · [versión Markdown](../reporte-final.md) |
 | Reporte de inteligencia (2 páginas, para el cliente) | [reporte-inteligencia.pdf](reporte-inteligencia.pdf) · [Markdown](reporte-inteligencia.md) |
 | Relatoría final | [relatoria-final.md](../relatoria-final.md) |
-| Modelo de negocio | [modelo-negocio.md](modelo-negocio.md) |
-| Video de 2 minutos | **Pendiente:** enlace al video (YouTube no listado o Drive con acceso por enlace) |
+| Modelo de negocio | [modelo-negocio.md](modelo-negocio.md) · [cálculo](../../scripts/modelo_negocio_e4.py) · [resultado](../../calidad/e4/modelo_negocio.json) |
 
 ## Mapa de la rúbrica E4
 
@@ -26,10 +25,10 @@
 |---|---|---|
 | Optimización medida (50) | [Ficha E3: optimización](../E3/ENTREGA.md#optimización-de-normalización-entrada-real) · [recomendación H7 medida](../E3/ENTREGA.md#recomendación-de-la-auditoría-aplicada-y-medida) | Tiempo −71.2 % con la misma salida. Filas perdidas 481 → 0 y fallas silenciosas 2 → 0. DENUE 0 → 29 celdas |
 | Dataset publicado (40) | [Datasheet](../E3/datasheet.md) · [licencia](../E3/licencia-dataset-denue.md) · [CSV](../../data/oro/denue_celdas.csv) · [GeoJSON](../../data/oro/denue_celdas.geojson) | Completo |
-| Relatoría de etapa (10) | [Relatoría final](../relatoria-final.md) | Ver pendientes |
+| Relatoría de etapa (10) | [Relatoría final](../relatoria-final.md) | Historia E0–E4, uso de IA y reflexión de cada integrante |
 | Reporte de inteligencia (20) | [PDF](reporte-inteligencia.pdf) | Tres hallazgos, incertidumbre y recomendaciones |
 | Reporte técnico y relatoría final (20) | [Reporte técnico](../reporte-final.md) · [reproducción](../reporte-final.md#reproducción-y-operación) · [evidencia de reproducción](../../calidad/e4/reproduccion_e4.json) | Arquitectura, fuentes, limpieza, estadística, calidad, auditoría, reproducción, operación y lecciones |
-| Modelo de negocio (10) | [Modelo de negocio](modelo-negocio.md) | Cliente; costo de operación medido ($0 de infraestructura) con escenarios del costo humano. Ver pendientes |
+| Modelo de negocio (10) | [Modelo de negocio](modelo-negocio.md) | Cliente y problema; precio propuesto de $1,490 al mes como hipótesis; costos con fuente; equilibrio de 3, 5 o 7 clientes según el valor de la hora; plan de validación |
 | Bono: Sello TDL (+5) | [Reporte técnico: umbrales](../reporte-final.md#umbrales-de-e4) | **No se solicita.** Disponibilidad de 71.43 % (19/11–2/12) |
 | Bono: cliente real (+5) | — | **No se obtuvo** carta ni video |
 
@@ -60,8 +59,7 @@ La guía completa y la operación diaria están en el [reporte técnico](../repo
 
 ## Pendientes declarados
 
-- **Reflexiones personales** de Emilio y Gabriel en la relatoría final.
-- **Precio de la suscripción:** se propone como hipótesis. Ningún entrevistado confirmó un monto.
+- **Precio de la suscripción:** $1,490 al mes es una hipótesis. Ningún cliente lo ha aceptado; se valida con el piloto descrito en el [modelo de negocio](modelo-negocio.md#cómo-validarlo).
 - **Hallazgos abiertos de la auditoría:**
   - H1, protección de `main` (Gabriel);
   - H9, más contratos Pandera (Emilio);

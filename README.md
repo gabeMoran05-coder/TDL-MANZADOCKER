@@ -116,6 +116,14 @@ Se declara en cada relatoría: herramienta y para qué se usó.
 
 Ampliación E3: [análisis multivariado](docs/E3/multivariado.md) · [calidad y Sello TDL](docs/E3/calidad.md). La etiqueta `e3` conserva su versión original; el estado y los pendientes se describen en la ficha.
 
+## Entrega E4 · Reporte final
+
+**[Ficha de entrega E4](docs/E4/ENTREGA.md)**, que es la puerta de entrada a:
+- [Reporte técnico final (PDF)](docs/reporte-final.pdf)
+- [Reporte de inteligencia](docs/E4/reporte-inteligencia.pdf)
+- [Relatoría final](docs/relatoria-final.md)
+- [Modelo de negocio](docs/E4/modelo-negocio.md)
+
 
 ## PortIQ - Inicio local de Fase 1
 

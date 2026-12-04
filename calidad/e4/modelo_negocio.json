@@ -1,0 +1,172 @@
+{
+  "descripcion": "Modelo de negocio E4: MXN al mes, sin IVA, antes de impuestos.",
+  "entradas": {
+    "precio_mensual": {
+      "valor": 1490.0,
+      "origen": "supuesto",
+      "nota": "Precio propuesto; ningún cliente lo ha aceptado"
+    },
+    "tipo_cambio_mxn_usd": {
+      "valor": 18.9643,
+      "origen": "medido",
+      "nota": "FIX promedio 2026-11, data/plata/banxico_mensual.csv"
+    },
+    "servidor": {
+      "valor": 273.09,
+      "origen": "fuente",
+      "nota": "DigitalOcean Basic 2 GB, 12 USD + 20 % respaldo semanal"
+    },
+    "dominio": {
+      "valor": 51.08,
+      "origen": "fuente",
+      "nota": "Dominio .com.mx, renovación 612.99 MXN al año (Hostinger)"
+    },
+    "tablero_publico_y_ci": {
+      "valor": 0.0,
+      "origen": "medido",
+      "nota": "Streamlit Community Cloud y GitHub Actions gratuitos"
+    },
+    "contabilidad": {
+      "valor": 1000.0,
+      "origen": "supuesto",
+      "nota": "Honorarios de contador; sin cotización"
+    },
+    "horas_operacion": {
+      "valor": 4.5,
+      "origen": "supuesto",
+      "nota": "Revisión diaria e incidentes, base en lo observado 9/11-3/12"
+    },
+    "horas_reporte_mensual": {
+      "valor": 3.0,
+      "origen": "supuesto",
+      "nota": "Regenerar, revisar y redactar el reporte del mes"
+    },
+    "horas_venta": {
+      "valor": 6.0,
+      "origen": "supuesto",
+      "nota": "Buscar y atender prospectos"
+    },
+    "horas_soporte_por_cliente": {
+      "valor": 1.0,
+      "origen": "supuesto",
+      "nota": "Dudas y carga de datos del cliente"
+    },
+    "comision_porcentaje": {
+      "valor": 0.036,
+      "origen": "fuente",
+      "nota": "Stripe México, tarjeta nacional"
+    },
+    "comision_fija": {
+      "valor": 3.0,
+      "origen": "fuente",
+      "nota": "Stripe México, por cobro"
+    },
+    "iva_sobre_comision": {
+      "valor": 0.16,
+      "origen": "fuente",
+      "nota": "IVA sobre la comisión"
+    }
+  },
+  "horas_fijas_mes": 13.5,
+  "escenarios": [
+    {
+      "valor_hora": 150,
+      "clientes": 3,
+      "costo_fijo": 3349.17,
+      "costo_variable_por_cliente": 215.7,
+      "ingreso": 4470.0,
+      "costo_total": 3996.28,
+      "resultado": 473.72,
+      "costo_por_cliente": 1332.09,
+      "clientes_equilibrio": 3
+    },
+    {
+      "valor_hora": 150,
+      "clientes": 5,
+      "costo_fijo": 3349.17,
+      "costo_variable_por_cliente": 215.7,
+      "ingreso": 7450.0,
+      "costo_total": 4427.68,
+      "resultado": 3022.32,
+      "costo_por_cliente": 885.54,
+      "clientes_equilibrio": 3
+    },
+    {
+      "valor_hora": 150,
+      "clientes": 10,
+      "costo_fijo": 3349.17,
+      "costo_variable_por_cliente": 215.7,
+      "ingreso": 14900.0,
+      "costo_total": 5506.19,
+      "resultado": 9393.81,
+      "costo_por_cliente": 550.62,
+      "clientes_equilibrio": 3
+    },
+    {
+      "valor_hora": 250,
+      "clientes": 3,
+      "costo_fijo": 4699.17,
+      "costo_variable_por_cliente": 315.7,
+      "ingreso": 4470.0,
+      "costo_total": 5646.28,
+      "resultado": -1176.28,
+      "costo_por_cliente": 1882.09,
+      "clientes_equilibrio": 5
+    },
+    {
+      "valor_hora": 250,
+      "clientes": 5,
+      "costo_fijo": 4699.17,
+      "costo_variable_por_cliente": 315.7,
+      "ingreso": 7450.0,
+      "costo_total": 6277.68,
+      "resultado": 1172.32,
+      "costo_por_cliente": 1255.54,
+      "clientes_equilibrio": 5
+    },
+    {
+      "valor_hora": 250,
+      "clientes": 10,
+      "costo_fijo": 4699.17,
+      "costo_variable_por_cliente": 315.7,
+      "ingreso": 14900.0,
+      "costo_total": 7856.19,
+      "resultado": 7043.81,
+      "costo_por_cliente": 785.62,
+      "clientes_equilibrio": 5
+    },
+    {
+      "valor_hora": 400,
+      "clientes": 3,
+      "costo_fijo": 6724.17,
+      "costo_variable_por_cliente": 465.7,
+      "ingreso": 4470.0,
+      "costo_total": 8121.28,
+      "resultado": -3651.28,
+      "costo_por_cliente": 2707.09,
+      "clientes_equilibrio": 7
+    },
+    {
+      "valor_hora": 400,
+      "clientes": 5,
+      "costo_fijo": 6724.17,
+      "costo_variable_por_cliente": 465.7,
+      "ingreso": 7450.0,
+      "costo_total": 9052.68,
+      "resultado": -1602.68,
+      "costo_por_cliente": 1810.54,
+      "clientes_equilibrio": 7
+    },
+    {
+      "valor_hora": 400,
+      "clientes": 10,
+      "costo_fijo": 6724.17,
+      "costo_variable_por_cliente": 465.7,
+      "ingreso": 14900.0,
+      "costo_total": 11381.19,
+      "resultado": 3518.81,
+      "costo_por_cliente": 1138.12,
+      "clientes_equilibrio": 7
+    }
+  ]
+}

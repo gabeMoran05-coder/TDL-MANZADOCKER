@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "generado_utc": "2026-12-04T21:49:49Z",
+  "generado_utc": "2026-12-05T21:44:32Z",
   "oro": {
     "data/oro/denue_celdas.csv": {
-      "sha256": "e551b323d049b00f47e94b66bf3d39e426db5d1516fcee80d7cce32bd1ef74a2",
+      "sha256": "91cbe7fd4c0293350c887e489089841b0f33ef0b6950d6476c80b19d84826586",
       "registros": [
         {
           "registro": 1,
           "clave_negocio": "1905_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:1"
+            "denue_agregado:5c780b6b35375860:1"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -19,7 +19,7 @@
           "clave_negocio": "1905_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:2"
+            "denue_agregado:5c780b6b35375860:2"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -28,7 +28,7 @@
           "clave_negocio": "1905_-10430",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:3"
+            "denue_agregado:5c780b6b35375860:3"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -37,7 +37,7 @@
           "clave_negocio": "1905_-10425",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:4"
+            "denue_agregado:5c780b6b35375860:4"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -46,7 +46,7 @@
           "clave_negocio": "1906_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:5"
+            "denue_agregado:5c780b6b35375860:5"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -55,7 +55,7 @@
           "clave_negocio": "1907_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:6"
+            "denue_agregado:5c780b6b35375860:6"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -64,7 +64,7 @@
           "clave_negocio": "1907_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:7"
+            "denue_agregado:5c780b6b35375860:7"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -73,7 +73,7 @@
           "clave_negocio": "1907_-10428",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:8"
+            "denue_agregado:5c780b6b35375860:8"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -82,7 +82,7 @@
           "clave_negocio": "1908_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:9"
+            "denue_agregado:5c780b6b35375860:9"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -91,7 +91,7 @@
           "clave_negocio": "1908_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:10"
+            "denue_agregado:5c780b6b35375860:10"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -100,7 +100,7 @@
           "clave_negocio": "1908_-10430",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:11"
+            "denue_agregado:5c780b6b35375860:11"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -109,7 +109,7 @@
           "clave_negocio": "1908_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:12"
+            "denue_agregado:5c780b6b35375860:12"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -118,7 +118,7 @@
           "clave_negocio": "1908_-10428",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:13"
+            "denue_agregado:5c780b6b35375860:13"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -127,7 +127,7 @@
           "clave_negocio": "1909_-10433",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:14"
+            "denue_agregado:5c780b6b35375860:14"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -136,7 +136,7 @@
           "clave_negocio": "1909_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:15"
+            "denue_agregado:5c780b6b35375860:15"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -145,7 +145,7 @@
           "clave_negocio": "1909_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:16"
+            "denue_agregado:5c780b6b35375860:16"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -154,7 +154,7 @@
           "clave_negocio": "1909_-10430",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:17"
+            "denue_agregado:5c780b6b35375860:17"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -163,7 +163,7 @@
           "clave_negocio": "1909_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:18"
+            "denue_agregado:5c780b6b35375860:18"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -172,7 +172,7 @@
           "clave_negocio": "1909_-10428",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:19"
+            "denue_agregado:5c780b6b35375860:19"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -181,7 +181,7 @@
           "clave_negocio": "1910_-10434",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:20"
+            "denue_agregado:5c780b6b35375860:20"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -190,7 +190,7 @@
           "clave_negocio": "1910_-10433",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:21"
+            "denue_agregado:5c780b6b35375860:21"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -199,7 +199,7 @@
           "clave_negocio": "1910_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:22"
+            "denue_agregado:5c780b6b35375860:22"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -208,7 +208,7 @@
           "clave_negocio": "1910_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:23"
+            "denue_agregado:5c780b6b35375860:23"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -217,7 +217,7 @@
           "clave_negocio": "1911_-10435",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:24"
+            "denue_agregado:5c780b6b35375860:24"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -226,7 +226,7 @@
           "clave_negocio": "1911_-10434",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:25"
+            "denue_agregado:5c780b6b35375860:25"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -235,7 +235,7 @@
           "clave_negocio": "1911_-10433",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:26"
+            "denue_agregado:5c780b6b35375860:26"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -244,7 +244,7 @@
           "clave_negocio": "1911_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:27"
+            "denue_agregado:5c780b6b35375860:27"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -253,7 +253,7 @@
           "clave_negocio": "1912_-10427",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:28"
+            "denue_agregado:5c780b6b35375860:28"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -262,21 +262,21 @@
           "clave_negocio": "1914_-10457",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:29"
+            "denue_agregado:5c780b6b35375860:29"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         }
       ]
     },
     "data/oro/denue_celdas.geojson": {
-      "sha256": "5f2159b2d8ae6b420e2b356fc5544f293a15e117485eff3ffdb479f85e7672a6",
+      "sha256": "dd500635fe7d829d77484a029a8c2253508ef4ccc7cf58fa238fa6ae8ac17f07",
       "registros": [
         {
           "registro": 1,
           "clave_negocio": "1905_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:1"
+            "denue_agregado:5c780b6b35375860:1"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -285,7 +285,7 @@
           "clave_negocio": "1905_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:2"
+            "denue_agregado:5c780b6b35375860:2"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -294,7 +294,7 @@
           "clave_negocio": "1905_-10430",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:3"
+            "denue_agregado:5c780b6b35375860:3"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -303,7 +303,7 @@
           "clave_negocio": "1905_-10425",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:4"
+            "denue_agregado:5c780b6b35375860:4"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -312,7 +312,7 @@
           "clave_negocio": "1906_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:5"
+            "denue_agregado:5c780b6b35375860:5"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -321,7 +321,7 @@
           "clave_negocio": "1907_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:6"
+            "denue_agregado:5c780b6b35375860:6"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -330,7 +330,7 @@
           "clave_negocio": "1907_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:7"
+            "denue_agregado:5c780b6b35375860:7"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -339,7 +339,7 @@
           "clave_negocio": "1907_-10428",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:8"
+            "denue_agregado:5c780b6b35375860:8"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -348,7 +348,7 @@
           "clave_negocio": "1908_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:9"
+            "denue_agregado:5c780b6b35375860:9"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -357,7 +357,7 @@
           "clave_negocio": "1908_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:10"
+            "denue_agregado:5c780b6b35375860:10"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -366,7 +366,7 @@
           "clave_negocio": "1908_-10430",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:11"
+            "denue_agregado:5c780b6b35375860:11"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -375,7 +375,7 @@
           "clave_negocio": "1908_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:12"
+            "denue_agregado:5c780b6b35375860:12"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -384,7 +384,7 @@
           "clave_negocio": "1908_-10428",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:13"
+            "denue_agregado:5c780b6b35375860:13"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -393,7 +393,7 @@
           "clave_negocio": "1909_-10433",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:14"
+            "denue_agregado:5c780b6b35375860:14"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -402,7 +402,7 @@
           "clave_negocio": "1909_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:15"
+            "denue_agregado:5c780b6b35375860:15"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -411,7 +411,7 @@
           "clave_negocio": "1909_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:16"
+            "denue_agregado:5c780b6b35375860:16"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -420,7 +420,7 @@
           "clave_negocio": "1909_-10430",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:17"
+            "denue_agregado:5c780b6b35375860:17"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -429,7 +429,7 @@
           "clave_negocio": "1909_-10429",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:18"
+            "denue_agregado:5c780b6b35375860:18"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -438,7 +438,7 @@
           "clave_negocio": "1909_-10428",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:19"
+            "denue_agregado:5c780b6b35375860:19"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -447,7 +447,7 @@
           "clave_negocio": "1910_-10434",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:20"
+            "denue_agregado:5c780b6b35375860:20"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -456,7 +456,7 @@
           "clave_negocio": "1910_-10433",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:21"
+            "denue_agregado:5c780b6b35375860:21"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -465,7 +465,7 @@
           "clave_negocio": "1910_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:22"
+            "denue_agregado:5c780b6b35375860:22"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -474,7 +474,7 @@
           "clave_negocio": "1910_-10431",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:23"
+            "denue_agregado:5c780b6b35375860:23"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -483,7 +483,7 @@
           "clave_negocio": "1911_-10435",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:24"
+            "denue_agregado:5c780b6b35375860:24"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -492,7 +492,7 @@
           "clave_negocio": "1911_-10434",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:25"
+            "denue_agregado:5c780b6b35375860:25"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -501,7 +501,7 @@
           "clave_negocio": "1911_-10433",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:26"
+            "denue_agregado:5c780b6b35375860:26"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -510,7 +510,7 @@
           "clave_negocio": "1911_-10432",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:27"
+            "denue_agregado:5c780b6b35375860:27"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -519,7 +519,7 @@
           "clave_negocio": "1912_-10427",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:28"
+            "denue_agregado:5c780b6b35375860:28"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         },
@@ -528,7 +528,7 @@
           "clave_negocio": "1914_-10457",
           "grupos": [],
           "origenes_directos": [
-            "denue_agregado:029e71ce99079bee:29"
+            "denue_agregado:5c780b6b35375860:29"
           ],
           "metodo": "total DENUE por celda (umbral k=3) + sjoin del centro"
         }
@@ -46354,237 +46354,237 @@
       "periodo": "2026-12",
       "variable_o_serie": "SF43718"
     },
-    "denue_agregado:029e71ce99079bee:1": {
+    "denue_agregado:5c780b6b35375860:1": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 1,
       "id_origen": "1905_-10432",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:2": {
+    "denue_agregado:5c780b6b35375860:2": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 2,
       "id_origen": "1905_-10431",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:3": {
+    "denue_agregado:5c780b6b35375860:3": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 3,
       "id_origen": "1905_-10430",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:4": {
+    "denue_agregado:5c780b6b35375860:4": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 4,
       "id_origen": "1905_-10425",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:5": {
+    "denue_agregado:5c780b6b35375860:5": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 5,
       "id_origen": "1906_-10429",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:6": {
+    "denue_agregado:5c780b6b35375860:6": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 6,
       "id_origen": "1907_-10431",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:7": {
+    "denue_agregado:5c780b6b35375860:7": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 7,
       "id_origen": "1907_-10429",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:8": {
+    "denue_agregado:5c780b6b35375860:8": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 8,
       "id_origen": "1907_-10428",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:9": {
+    "denue_agregado:5c780b6b35375860:9": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 9,
       "id_origen": "1908_-10432",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:10": {
+    "denue_agregado:5c780b6b35375860:10": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 10,
       "id_origen": "1908_-10431",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:11": {
+    "denue_agregado:5c780b6b35375860:11": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 11,
       "id_origen": "1908_-10430",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:12": {
+    "denue_agregado:5c780b6b35375860:12": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 12,
       "id_origen": "1908_-10429",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:13": {
+    "denue_agregado:5c780b6b35375860:13": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 13,
       "id_origen": "1908_-10428",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:14": {
+    "denue_agregado:5c780b6b35375860:14": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 14,
       "id_origen": "1909_-10433",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:15": {
+    "denue_agregado:5c780b6b35375860:15": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 15,
       "id_origen": "1909_-10432",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:16": {
+    "denue_agregado:5c780b6b35375860:16": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 16,
       "id_origen": "1909_-10431",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:17": {
+    "denue_agregado:5c780b6b35375860:17": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 17,
       "id_origen": "1909_-10430",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:18": {
+    "denue_agregado:5c780b6b35375860:18": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 18,
       "id_origen": "1909_-10429",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:19": {
+    "denue_agregado:5c780b6b35375860:19": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 19,
       "id_origen": "1909_-10428",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:20": {
+    "denue_agregado:5c780b6b35375860:20": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 20,
       "id_origen": "1910_-10434",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:21": {
+    "denue_agregado:5c780b6b35375860:21": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 21,
       "id_origen": "1910_-10433",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:22": {
+    "denue_agregado:5c780b6b35375860:22": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 22,
       "id_origen": "1910_-10432",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:23": {
+    "denue_agregado:5c780b6b35375860:23": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 23,
       "id_origen": "1910_-10431",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:24": {
+    "denue_agregado:5c780b6b35375860:24": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 24,
       "id_origen": "1911_-10435",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:25": {
+    "denue_agregado:5c780b6b35375860:25": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 25,
       "id_origen": "1911_-10434",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:26": {
+    "denue_agregado:5c780b6b35375860:26": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 26,
       "id_origen": "1911_-10433",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:27": {
+    "denue_agregado:5c780b6b35375860:27": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 27,
       "id_origen": "1911_-10432",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:28": {
+    "denue_agregado:5c780b6b35375860:28": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 28,
       "id_origen": "1912_-10427",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     },
-    "denue_agregado:029e71ce99079bee:29": {
+    "denue_agregado:5c780b6b35375860:29": {
       "fuente": "denue_agregado",
-      "archivo_bronce": "data/bronce/denue/20261128T213503Z-029e71ce9907.json",
+      "archivo_bronce": "data/bronce/denue/20261205T214425Z-5c780b6b3537.json",
       "registro": 29,
       "id_origen": "1914_-10457",
       "url_origen": "https://www.inegi.org.mx/contenidos/masiva/denue/denue_06_csv.zip",
-      "fecha_captura_utc": "2026-11-28T21:35:03Z"
+      "fecha_captura_utc": "2026-12-05T21:44:25Z"
     }
   },
   "grupos": {
@@ -48719,7 +48719,7 @@
     "data/bronce/asipona/pdf/2025/EM-2025-12.pdf": "f747295c6667ef7f9cd61e3ccdf2a7e4f9926b6233a9879cc01c680982662d8d",
     "data/bronce/asipona/pdf/2026/EM-2026-10.pdf": "ba97dc6398d3186a0d06dfaec24f11d0158f585c4c99fed24c72eae224cdf4f7",
     "data/bronce/linaje/banxico-f9bff36549a4c574196afccfa77110f33ddf515c122f0d4ed6ec4f41efb114a0.csv": "f9bff36549a4c574196afccfa77110f33ddf515c122f0d4ed6ec4f41efb114a0",
-    "data/bronce/denue/20261128T213503Z-029e71ce9907.json": "029e71ce99079beec99dd8aba721d85837707b88f72ad0c2f89bac4679878fbd"
+    "data/bronce/denue/20261205T214425Z-5c780b6b3537.json": "5c780b6b35375860cb3bb92c741e2b6491cc77d7b454c863cc5c64df9c5b31f2"
   },
   "granularidad": "Cada registro Oro identifica registros Bronce, URL y fecha real de ingesta.",
   "precision": "E1 usa grupos conservadores de todas las filas válidas de ASIPONA y Banxico; pueden incluir filas no utilizadas por una celda concreta. DENUE es uno a uno. La generación del manifiesto no es la fecha de ingesta."

@@ -1494,3 +1494,4 @@ banxico:1493,2026-12-07,https://www.banxico.org.mx/SieAPIRest/service/v1/series/
 banxico:1494,2026-12-08,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-29/2026-12-09,2026-12-09T00:33:38Z,SF43718,19.9158,19.9158,False,False
 banxico:1495,2026-12-09,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-11-30/2026-12-10,2026-12-10T04:55:17Z,SF43718,19.759,19.7590,False,False
 banxico:1496,2026-12-10,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-12-01/2026-12-11,2026-12-11T06:58:56Z,SF43718,19.8703,19.8703,False,False
+banxico:1497,2026-12-11,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-12-02/2026-12-12,2026-12-12T06:57:12Z,SF43718,19.9222,19.9222,False,False

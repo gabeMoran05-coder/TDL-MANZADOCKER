@@ -1,18 +1,18 @@
 {
-  "generado_utc": "2026-12-15T11:12:08Z",
-  "corte_utc": "2026-12-15T11:12:06Z",
+  "generado_utc": "2026-12-16T06:54:57Z",
+  "corte_utc": "2026-12-16T06:54:54Z",
   "bitacora": "calidad/bitacora_captura.csv",
   "definiciones": "ver docs/E1/fiabilidad.md",
   "objetivo_oc1": 0.95,
   "programadas": {
-    "ejecuciones": 35,
-    "exitosas": 33,
+    "ejecuciones": 36,
+    "exitosas": 34,
     "fallas": 2,
-    "tasa_exito": 0.9429,
-    "horas_observadas": 851.91,
-    "mtbf_h": 402.58,
+    "tasa_exito": 0.9444,
+    "horas_observadas": 871.62,
+    "mtbf_h": 412.44,
     "mttr_h": 46.75,
-    "disponibilidad": 0.896,
+    "disponibilidad": 0.8982,
     "nota": ""
   },
   "manuales": {
@@ -20,101 +20,101 @@
     "exitosas": 3,
     "fallas": 0,
     "tasa_exito": 1.0,
-    "horas_observadas": 874.15,
+    "horas_observadas": 893.86,
     "mtbf_h": null,
     "mttr_h": null,
     "disponibilidad": 1.0,
-    "nota": "sin fallas en 874.1 h observadas: el MTBF no es medible todavia (cota inferior 874.1 h)"
+    "nota": "sin fallas en 893.9 h observadas: el MTBF no es medible todavia (cota inferior 893.9 h)"
   },
   "todas": {
-    "ejecuciones": 38,
-    "exitosas": 36,
+    "ejecuciones": 39,
+    "exitosas": 37,
     "fallas": 2,
-    "tasa_exito": 0.9474,
-    "horas_observadas": 874.15,
-    "mtbf_h": 413.7,
+    "tasa_exito": 0.9487,
+    "horas_observadas": 893.86,
+    "mtbf_h": 423.55,
     "mttr_h": 46.75,
-    "disponibilidad": 0.8985,
+    "disponibilidad": 0.9006,
     "nota": ""
   },
   "por_fuente": {
     "asipona": {
       "todas": {
-        "ejecuciones": 39,
-        "exitosas": 39,
+        "ejecuciones": 40,
+        "exitosas": 40,
         "fallas": 0,
         "tasa_exito": 1.0,
-        "horas_observadas": 874.15,
+        "horas_observadas": 893.86,
         "mtbf_h": null,
         "mttr_h": null,
         "disponibilidad": 1.0,
-        "nota": "sin fallas en 874.1 h observadas: el MTBF no es medible todavia (cota inferior 874.1 h)"
+        "nota": "sin fallas en 893.9 h observadas: el MTBF no es medible todavia (cota inferior 893.9 h)"
       },
       "programadas": {
-        "ejecuciones": 35,
-        "exitosas": 35,
+        "ejecuciones": 36,
+        "exitosas": 36,
         "fallas": 0,
         "tasa_exito": 1.0,
-        "horas_observadas": 851.91,
+        "horas_observadas": 871.62,
         "mtbf_h": null,
         "mttr_h": null,
         "disponibilidad": 1.0,
-        "nota": "sin fallas en 851.9 h observadas: el MTBF no es medible todavia (cota inferior 851.9 h)"
+        "nota": "sin fallas en 871.6 h observadas: el MTBF no es medible todavia (cota inferior 871.6 h)"
       }
     },
     "banxico": {
       "todas": {
-        "ejecuciones": 39,
-        "exitosas": 39,
+        "ejecuciones": 40,
+        "exitosas": 40,
         "fallas": 0,
         "tasa_exito": 1.0,
-        "horas_observadas": 874.08,
+        "horas_observadas": 893.8,
         "mtbf_h": null,
         "mttr_h": null,
         "disponibilidad": 1.0,
-        "nota": "sin fallas en 874.1 h observadas: el MTBF no es medible todavia (cota inferior 874.1 h)"
+        "nota": "sin fallas en 893.8 h observadas: el MTBF no es medible todavia (cota inferior 893.8 h)"
       },
       "programadas": {
-        "ejecuciones": 35,
-        "exitosas": 35,
+        "ejecuciones": 36,
+        "exitosas": 36,
         "fallas": 0,
         "tasa_exito": 1.0,
-        "horas_observadas": 851.91,
+        "horas_observadas": 871.62,
         "mtbf_h": null,
         "mttr_h": null,
         "disponibilidad": 1.0,
-        "nota": "sin fallas en 851.9 h observadas: el MTBF no es medible todavia (cota inferior 851.9 h)"
+        "nota": "sin fallas en 871.6 h observadas: el MTBF no es medible todavia (cota inferior 871.6 h)"
       }
     },
     "denue": {
       "todas": {
-        "ejecuciones": 22,
-        "exitosas": 20,
+        "ejecuciones": 23,
+        "exitosas": 21,
         "fallas": 2,
-        "tasa_exito": 0.9091,
-        "horas_observadas": 542.6,
-        "mtbf_h": 247.92,
+        "tasa_exito": 0.913,
+        "horas_observadas": 562.31,
+        "mtbf_h": 257.78,
         "mttr_h": 46.75,
-        "disponibilidad": 0.8414,
+        "disponibilidad": 0.8465,
         "nota": ""
       },
       "programadas": {
-        "ejecuciones": 22,
-        "exitosas": 20,
+        "ejecuciones": 23,
+        "exitosas": 21,
         "fallas": 2,
-        "tasa_exito": 0.9091,
-        "horas_observadas": 542.6,
-        "mtbf_h": 247.92,
+        "tasa_exito": 0.913,
+        "horas_observadas": 562.31,
+        "mtbf_h": 257.78,
         "mttr_h": 46.75,
-        "disponibilidad": 0.8414,
+        "disponibilidad": 0.8465,
         "nota": ""
       }
     }
   },
   "calendario": {
-    "dias_periodo": 36,
-    "dias_con_exito": 31,
-    "cumplimiento": 0.8611,
+    "dias_periodo": 37,
+    "dias_con_exito": 32,
+    "cumplimiento": 0.8649,
     "dias_sin_captura": [
       "2026-11-23",
       "2026-11-26",
@@ -124,7 +124,7 @@
     ],
     "retraso_h": {
       "minimo": -13.44,
-      "promedio": 2.47,
+      "promedio": 2.2,
       "maximo": 9.41
     }
   },

@@ -1,0 +1,48 @@
+{
+ "url": "https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-12-06/2026-12-16",
+ "fecha_captura_utc": "2026-12-16T22:04:02Z",
+ "respuesta": {
+  "bmx": {
+   "series": [
+    {
+     "idSerie": "SF43718",
+     "titulo": "Tipo de cambio                                          Pesos por dólar E.U.A. Tipo de cambio para solventar obligaciones denominadas en moneda extranjera Fecha de determinación (FIX)",
+     "datos": [
+      {
+       "fecha": "07/12/2026",
+       "dato": "19.8195"
+      },
+      {
+       "fecha": "08/12/2026",
+       "dato": "19.9158"
+      },
+      {
+       "fecha": "09/12/2026",
+       "dato": "19.7590"
+      },
+      {
+       "fecha": "10/12/2026",
+       "dato": "19.8703"
+      },
+      {
+       "fecha": "11/12/2026",
+       "dato": "19.9222"
+      },
+      {
+       "fecha": "14/12/2026",
+       "dato": "19.8735"
+      },
+      {
+       "fecha": "15/12/2026",
+       "dato": "19.8737"
+      },
+      {
+       "fecha": "16/12/2026",
+       "dato": "19.9660"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

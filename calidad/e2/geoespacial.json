@@ -1,6 +1,6 @@
 {
   "estado": "ok",
-  "archivo_bronce": "data/bronce/denue/20261213T053132Z-34547ede4e54.json",
+  "archivo_bronce": "data/bronce/denue/20261220T181012Z-6409682b081d.json",
   "agregado": {
     "celdas_publicadas": 29,
     "celdas_rechazadas": 0,
@@ -18,8 +18,8 @@
       "suroeste": 61
     }
   },
-  "sha256_bronce": "34547ede4e543f8a257128df18ae66511a693ee949cc47f9860172f831779ae7",
-  "fecha_captura_utc": "2026-12-13T05:31:32Z",
+  "sha256_bronce": "6409682b081d705272e01729091fbfe8b9ab4abf3a52e46e5596d2e1785b7e9d",
+  "fecha_captura_utc": "2026-12-20T18:10:12Z",
   "entrada": 29,
   "aceptados": 29,
   "rechazados": 0,

@@ -126,3 +126,6 @@ inicio_utc,fin_utc,duracion_s,fuente,estado,registros,archivos_nuevos,disparador
 2026-12-23T19:48:05Z,2026-12-23T19:48:11Z,6.1,asipona,ok,648,0,schedule,
 2026-12-23T19:48:11Z,2026-12-23T19:48:14Z,2.4,banxico,ok,1,1,schedule,
 2026-12-23T19:48:14Z,2026-12-23T19:48:14Z,0.0,denue,ok,29,0,schedule,
+2026-12-24T19:47:23Z,2026-12-24T19:47:29Z,6.1,asipona,ok,648,0,schedule,
+2026-12-24T19:47:29Z,2026-12-24T19:47:31Z,2.5,banxico,ok,1,1,schedule,
+2026-12-24T19:47:31Z,2026-12-24T19:47:31Z,0.0,denue,ok,29,0,schedule,

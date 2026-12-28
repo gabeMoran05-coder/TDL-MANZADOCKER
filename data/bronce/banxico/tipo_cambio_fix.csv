@@ -1504,3 +1504,4 @@ fecha,serie,valor,valor_crudo,url_origen,fecha_captura_utc
 2026-12-22,SF43718,19.964,19.9640,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-12-12/2026-12-22,2026-12-22T20:14:11Z
 2026-12-23,SF43718,19.9072,19.9072,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-12-13/2026-12-23,2026-12-23T19:48:14Z
 2026-12-24,SF43718,19.851,19.8510,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-12-14/2026-12-24,2026-12-24T19:47:31Z
+2026-12-28,SF43718,19.9152,19.9152,https://www.banxico.org.mx/SieAPIRest/service/v1/series/SF43718/datos/2026-12-18/2026-12-28,2026-12-28T23:40:46Z
